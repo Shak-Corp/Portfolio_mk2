@@ -2,53 +2,43 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import type { PortfolioData } from "../data/portfolio";
 
-interface Props {
-  data: PortfolioData;
-}
+interface Props { data: PortfolioData; }
+
+const roleColors = [
+  { accent: "#8ab4f8", icon: "💻" },
+  { accent: "#34d399", icon: "🛡️" },
+  { accent: "#fbbf24", icon: "🎤" },
+  { accent: "#c084fc", icon: "🎵" },
+];
 
 export default function ExperienceSection({ data }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-
-  const iconMap: Record<string, string> = {
-    "Cybersecurity Researcher": "🛡️",
-    "Full Stack Developer": "💻",
-    "Stand-Up Comedian": "🎤",
-  };
+  const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
-    <section id="experience" style={{ padding: "8rem 2rem", position: "relative", overflow: "hidden" }}>
-      <div style={{
-        position: "absolute",
-        left: "-15%",
-        bottom: "5%",
-        width: 500,
-        height: 500,
-        borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(251,191,36,0.04) 0%, transparent 70%)",
-        pointerEvents: "none",
-      }} />
+    <section id="experience" style={{ padding: "9rem 2rem", position: "relative", overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: "-10%", top: "40%", width: 500, height: 500, borderRadius: "50%", background: "radial-gradient(circle, rgba(138,180,248,0.04) 0%, transparent 70%)", pointerEvents: "none" }} />
 
       <div style={{ maxWidth: 900, margin: "0 auto" }} ref={ref}>
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 50 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.9 }}
           style={{ textAlign: "center", marginBottom: "5rem" }}
         >
-          <span style={{ fontSize: "0.8rem", color: "#fbbf24", letterSpacing: "0.3em", fontFamily: "monospace" }}>
-            04 — SPACE LOG
-          </span>
-          <h2 style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)", fontWeight: 800, marginTop: "0.5rem" }}>
-            <span style={{
-              background: "linear-gradient(135deg, #fff 30%, #fbbf24 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}>
-              Experience
-            </span>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem" }}>
+            <div style={{ height: 1, width: 40, background: "rgba(138,180,248,0.4)" }} />
+            <span style={{ fontSize: "0.75rem", color: "#8ab4f8", letterSpacing: "0.35em", fontFamily: "monospace" }}>05 — THE JOURNEY</span>
+            <div style={{ height: 1, width: 40, background: "rgba(138,180,248,0.4)" }} />
+          </div>
+          <h2 style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)", fontWeight: 900, letterSpacing: "-0.02em" }}>
+            <span style={{ background: "linear-gradient(135deg, #fff 20%, #8ab4f8 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>How I Spent</span>
+            <br />
+            <span style={{ background: "linear-gradient(135deg, #c084fc 0%, #fbbf24 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>My Time</span>
           </h2>
+          <p style={{ color: "rgba(255,255,255,0.5)", maxWidth: 500, margin: "1rem auto 0", lineHeight: 1.7 }}>
+            Professionally, artistically, and occasionally at 3AM when I should've been sleeping.
+          </p>
         </motion.div>
 
         {/* Timeline */}
@@ -57,135 +47,81 @@ export default function ExperienceSection({ data }: Props) {
           <motion.div
             initial={{ scaleY: 0 }}
             animate={inView ? { scaleY: 1 } : {}}
-            transition={{ duration: 1.5, ease: "easeOut" }}
-            style={{
-              position: "absolute",
-              left: "50%",
-              top: 0,
-              bottom: 0,
-              width: 2,
-              background: "linear-gradient(to bottom, transparent, rgba(251,191,36,0.4), rgba(138,180,248,0.4), transparent)",
-              transformOrigin: "top",
-            }}
+            transition={{ duration: 1.5, delay: 0.3, ease: [0.4, 0, 0.2, 1] }}
+            style={{ position: "absolute", left: 24, top: 0, bottom: 0, width: 1, background: "linear-gradient(to bottom, rgba(138,180,248,0.5), rgba(192,132,252,0.3), transparent)", transformOrigin: "top" }}
           />
 
-          {data.experience.map((exp, i) => {
-            const isLeft = i % 2 === 0;
-            const icon = iconMap[exp.role] || "🚀";
-            return (
-              <motion.div
-                key={exp.id}
-                initial={{ opacity: 0, x: isLeft ? -60 : 60 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ delay: i * 0.2 + 0.3, duration: 0.7 }}
-                style={{
-                  display: "flex",
-                  justifyContent: isLeft ? "flex-end" : "flex-start",
-                  paddingRight: isLeft ? "calc(50% + 2.5rem)" : undefined,
-                  paddingLeft: !isLeft ? "calc(50% + 2.5rem)" : undefined,
-                  paddingBottom: "4rem",
-                  position: "relative",
-                }}
-              >
-                {/* Center dot */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "3.5rem" }}>
+            {data.experience.map((exp, i) => {
+              const col = roleColors[i % roleColors.length];
+              return (
                 <motion.div
-                  initial={{ scale: 0 }}
-                  animate={inView ? { scale: 1 } : {}}
-                  transition={{ delay: i * 0.2 + 0.5 }}
-                  style={{
-                    position: "absolute",
-                    left: "50%",
-                    top: "1.5rem",
-                    transform: "translate(-50%, -50%)",
-                    width: 48,
-                    height: 48,
-                    borderRadius: "50%",
-                    background: "rgba(6,8,18,1)",
-                    border: "2px solid rgba(251,191,36,0.5)",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontSize: "1.4rem",
-                    zIndex: 2,
-                    boxShadow: "0 0 20px rgba(251,191,36,0.3)",
-                  }}
+                  key={exp.id}
+                  initial={{ opacity: 0, x: -50 }}
+                  animate={inView ? { opacity: 1, x: 0 } : {}}
+                  transition={{ duration: 0.7, delay: 0.4 + i * 0.15, type: "spring", stiffness: 80 }}
+                  style={{ display: "flex", gap: "2.5rem", alignItems: "flex-start" }}
                 >
-                  {icon}
-                </motion.div>
+                  {/* Dot */}
+                  <div style={{ position: "relative", flexShrink: 0 }}>
+                    <motion.div
+                      animate={{ boxShadow: [`0 0 0 0 ${col.accent}40`, `0 0 0 12px ${col.accent}00`] }}
+                      transition={{ duration: 2, repeat: Infinity, delay: i * 0.5 }}
+                      style={{ width: 48, height: 48, borderRadius: "50%", background: `${col.accent}18`, border: `2px solid ${col.accent}50`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem", position: "relative", zIndex: 1 }}
+                    >
+                      {col.icon}
+                    </motion.div>
+                  </div>
 
-                {/* Card */}
-                <motion.div
-                  whileHover={{ scale: 1.02, y: -4 }}
-                  style={{
-                    width: "100%",
-                    maxWidth: 420,
-                    padding: "1.75rem",
-                    borderRadius: 18,
-                    background: "rgba(255,255,255,0.03)",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    backdropFilter: "blur(10px)",
-                    transition: "all 0.3s ease",
-                  }}
-                >
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.75rem", flexWrap: "wrap", gap: "0.5rem" }}>
-                    <div>
-                      <h3 style={{ fontSize: "1.1rem", fontWeight: 700, color: "white", marginBottom: "0.2rem" }}>
-                        {exp.role}
-                      </h3>
-                      <p style={{ fontSize: "0.9rem", color: "#fbbf24", fontWeight: 600 }}>
-                        {exp.company}
-                      </p>
+                  {/* Content */}
+                  <motion.div
+                    whileHover={{ x: 6 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                    style={{ flex: 1, paddingBottom: "1rem" }}
+                  >
+                    <div style={{ display: "flex", alignItems: "flex-start", gap: "1rem", flexWrap: "wrap", marginBottom: "0.75rem" }}>
+                      <div style={{ flex: 1 }}>
+                        <h3 style={{ fontSize: "1.2rem", fontWeight: 800, color: "white", margin: "0 0 0.25rem", letterSpacing: "-0.01em" }}>{exp.role}</h3>
+                        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexWrap: "wrap" }}>
+                          <span style={{ fontSize: "0.88rem", color: col.accent, fontWeight: 600 }}>{exp.company}</span>
+                          <span style={{ width: 3, height: 3, borderRadius: "50%", background: "rgba(255,255,255,0.25)", display: "inline-block" }} />
+                          <span style={{ fontSize: "0.8rem", color: "rgba(255,255,255,0.4)", fontFamily: "monospace" }}>{exp.period}</span>
+                        </div>
+                      </div>
                     </div>
-                    <span style={{
-                      padding: "0.25rem 0.75rem",
-                      borderRadius: 99,
-                      background: "rgba(251,191,36,0.1)",
-                      border: "1px solid rgba(251,191,36,0.25)",
-                      color: "rgba(251,191,36,0.8)",
-                      fontSize: "0.75rem",
-                      fontFamily: "monospace",
-                      whiteSpace: "nowrap",
-                    }}>
-                      {exp.period}
-                    </span>
-                  </div>
-                  <p style={{ fontSize: "0.9rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.7, marginBottom: "1rem" }}>
-                    {exp.description}
-                  </p>
-                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
-                    {exp.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        style={{
-                          padding: "0.2rem 0.6rem",
-                          borderRadius: 6,
-                          background: "rgba(255,255,255,0.05)",
-                          border: "1px solid rgba(255,255,255,0.1)",
-                          color: "rgba(255,255,255,0.6)",
-                          fontSize: "0.72rem",
-                          fontFamily: "monospace",
-                        }}
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </motion.div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
 
-      <style>{`
-        @media (max-width: 640px) {
-          #experience .timeline-item {
-            padding-left: 2rem !important;
-            padding-right: 0 !important;
-            justify-content: flex-start !important;
-          }
-        }
-      `}</style>
+                    <p style={{ fontSize: "0.9rem", color: "rgba(255,255,255,0.65)", lineHeight: 1.8, margin: "0 0 1.25rem" }}>
+                      {exp.description}
+                    </p>
+
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
+                      {exp.technologies.map((tech) => (
+                        <span key={tech} style={{ padding: "0.25rem 0.7rem", borderRadius: 99, background: `${col.accent}0e`, border: `1px solid ${col.accent}25`, color: col.accent, fontSize: "0.75rem", fontWeight: 600, letterSpacing: "0.03em" }}>
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </motion.div>
+                </motion.div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Quote */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 1, duration: 0.8 }}
+          style={{ marginTop: "4rem", padding: "2rem", borderRadius: 16, background: "rgba(138,180,248,0.04)", border: "1px solid rgba(138,180,248,0.12)", textAlign: "center", position: "relative" }}
+        >
+          <span style={{ position: "absolute", top: -16, left: "50%", transform: "translateX(-50%)", fontSize: "3rem", color: "#8ab4f8", opacity: 0.25, lineHeight: 1 }}>"</span>
+          <p style={{ fontSize: "1.05rem", color: "rgba(255,255,255,0.7)", fontStyle: "italic", lineHeight: 1.8, margin: 0 }}>
+            The best code I've ever written was the one that got me from knowing nothing to knowing something. The second best was the one that fixed a critical CVE at 2AM. Equally proud of both.
+          </p>
+          <div style={{ marginTop: "1rem", fontSize: "0.78rem", color: "rgba(255,255,255,0.35)", fontFamily: "monospace" }}>— Shashank Daksh, probably at 2AM</div>
+        </motion.div>
+      </div>
     </section>
   );
 }

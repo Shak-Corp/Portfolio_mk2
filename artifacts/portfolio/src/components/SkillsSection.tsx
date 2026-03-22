@@ -1,184 +1,150 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import type { PortfolioData } from "../data/portfolio";
+import type { PortfolioData, Skill } from "../data/portfolio";
 
-interface Props {
-  data: PortfolioData;
-}
+interface Props { data: PortfolioData; }
 
-const categoryColors: Record<string, { bg: string; text: string; glow: string }> = {
-  Languages: { bg: "rgba(138,180,248,0.1)", text: "#8ab4f8", glow: "rgba(138,180,248,0.4)" },
-  Security: { bg: "rgba(239,68,68,0.1)", text: "#f87171", glow: "rgba(239,68,68,0.4)" },
-  Frontend: { bg: "rgba(251,191,36,0.1)", text: "#fbbf24", glow: "rgba(251,191,36,0.4)" },
-  Backend: { bg: "rgba(52,211,153,0.1)", text: "#34d399", glow: "rgba(52,211,153,0.4)" },
-  Systems: { bg: "rgba(192,132,252,0.1)", text: "#c084fc", glow: "rgba(192,132,252,0.4)" },
-  Tools: { bg: "rgba(251,113,133,0.1)", text: "#fb7185", glow: "rgba(251,113,133,0.4)" },
-};
+const categories = ["All", "Languages", "Security", "Frontend", "Backend", "Systems", "Tools"];
 
 export default function SkillsSection({ data }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const [active, setActive] = useState("All");
 
-  const categories = Array.from(new Set(data.skills.map((s) => s.category)));
+  const filtered = active === "All" ? data.skills : data.skills.filter((s) => s.category === active);
 
   return (
-    <section id="skills" style={{ padding: "8rem 2rem", position: "relative", overflow: "hidden" }}>
-      <div style={{
-        position: "absolute",
-        left: "-20%",
-        top: "20%",
-        width: 500,
-        height: 500,
-        borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(192,132,252,0.05) 0%, transparent 70%)",
-        pointerEvents: "none",
-      }} />
+    <section id="skills" style={{ padding: "9rem 2rem", position: "relative", overflow: "hidden" }}>
+      <div style={{ position: "absolute", left: "50%", top: "20%", transform: "translateX(-50%)", width: 700, height: 700, borderRadius: "50%", background: "radial-gradient(circle, rgba(192,132,252,0.04) 0%, transparent 70%)", pointerEvents: "none" }} />
 
       <div style={{ maxWidth: 1200, margin: "0 auto" }} ref={ref}>
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 50 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
-          style={{ textAlign: "center", marginBottom: "5rem" }}
+          transition={{ duration: 0.9 }}
+          style={{ textAlign: "center", marginBottom: "4rem" }}
         >
-          <span style={{ fontSize: "0.8rem", color: "#c084fc", letterSpacing: "0.3em", fontFamily: "monospace" }}>
-            02 — CAPABILITY MATRIX
-          </span>
-          <h2 style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)", fontWeight: 800, marginTop: "0.5rem" }}>
-            <span style={{
-              background: "linear-gradient(135deg, #fff 30%, #c084fc 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}>
-              Skills & Arsenal
-            </span>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem" }}>
+            <div style={{ height: 1, width: 40, background: "rgba(192,132,252,0.4)" }} />
+            <span style={{ fontSize: "0.75rem", color: "#c084fc", letterSpacing: "0.35em", fontFamily: "monospace" }}>02 — TECHNICAL ARSENAL</span>
+            <div style={{ height: 1, width: 40, background: "rgba(192,132,252,0.4)" }} />
+          </div>
+          <h2 style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)", fontWeight: 900, letterSpacing: "-0.02em" }}>
+            <span style={{ background: "linear-gradient(135deg, #fff 20%, #c084fc 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Things I Actually</span>
+            <br />
+            <span style={{ background: "linear-gradient(135deg, #8ab4f8 0%, #34d399 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Know How to Do</span>
           </h2>
-          <p style={{ color: "rgba(255,255,255,0.5)", marginTop: "1rem", maxWidth: 500, margin: "1rem auto 0" }}>
-            Technologies I've mastered across development, security, and creative domains
+          <p style={{ color: "rgba(255,255,255,0.5)", maxWidth: 500, margin: "1rem auto 0", lineHeight: 1.7 }}>
+            Not "proficient in Microsoft Office." The kind that ships products and finds real vulnerabilities.
           </p>
         </motion.div>
 
-        {/* Skills grid by category */}
-        {categories.map((category, ci) => {
-          const catSkills = data.skills.filter((s) => s.category === category);
-          const colors = categoryColors[category] || categoryColors.Languages;
-          return (
-            <motion.div
-              key={category}
-              initial={{ opacity: 0, y: 40 }}
-              animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: ci * 0.15, duration: 0.7 }}
-              style={{ marginBottom: "3rem" }}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.2 }}
+          style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", justifyContent: "center", marginBottom: "3.5rem" }}
+        >
+          {categories.map((cat) => (
+            <motion.button
+              key={cat}
+              onClick={() => setActive(cat)}
+              whileHover={{ scale: 1.06 }}
+              whileTap={{ scale: 0.95 }}
+              style={{
+                padding: "0.5rem 1.25rem", borderRadius: 99,
+                border: active === cat ? "1px solid rgba(192,132,252,0.6)" : "1px solid rgba(255,255,255,0.1)",
+                background: active === cat ? "rgba(192,132,252,0.15)" : "transparent",
+                color: active === cat ? "#c084fc" : "rgba(255,255,255,0.5)",
+                fontFamily: "inherit", fontWeight: 600, fontSize: "0.85rem", cursor: "pointer", transition: "all 0.25s",
+              }}
             >
-              <div style={{
-                display: "flex",
-                alignItems: "center",
-                gap: "1rem",
-                marginBottom: "1.5rem",
-              }}>
-                <span style={{
-                  padding: "0.3rem 1rem",
-                  borderRadius: 99,
-                  background: colors.bg,
-                  color: colors.text,
-                  border: `1px solid ${colors.text}33`,
-                  fontSize: "0.8rem",
-                  fontWeight: 600,
-                  letterSpacing: "0.1em",
-                }}>
-                  {category}
+              {cat}
+              {active === cat && (
+                <span style={{ marginLeft: "0.4rem", fontSize: "0.7rem", opacity: 0.7 }}>
+                  ({(cat === "All" ? data.skills : data.skills.filter((s) => s.category === cat)).length})
                 </span>
-                <div style={{ flex: 1, height: 1, background: `linear-gradient(90deg, ${colors.text}33, transparent)` }} />
-              </div>
+              )}
+            </motion.button>
+          ))}
+        </motion.div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))", gap: "1rem" }}>
-                {catSkills.map((skill, si) => (
-                  <motion.div
-                    key={skill.id}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={inView ? { opacity: 1, scale: 1 } : {}}
-                    transition={{ delay: ci * 0.15 + si * 0.07 }}
-                    whileHover={{ scale: 1.03, y: -4 }}
-                    className="skill-card"
-                    style={{
-                      padding: "1.25rem 1.5rem",
-                      borderRadius: 14,
-                      background: "rgba(255,255,255,0.03)",
-                      border: "1px solid rgba(255,255,255,0.07)",
-                      backdropFilter: "blur(10px)",
-                      transition: "all 0.3s ease",
-                      cursor: "default",
-                    }}
-                  >
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.8rem" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
-                        <span style={{ fontSize: "1.4rem" }}>{skill.icon}</span>
-                        <span style={{ fontWeight: 600, fontSize: "0.95rem", color: "rgba(255,255,255,0.9)" }}>
-                          {skill.name}
-                        </span>
-                      </div>
-                      <span style={{ fontSize: "0.85rem", fontFamily: "monospace", color: colors.text, fontWeight: 700 }}>
-                        {skill.level}%
-                      </span>
-                    </div>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "1.25rem" }}>
+          {filtered.map((skill, i) => (
+            <SkillCard key={skill.id} skill={skill} delay={i * 0.05} inView={inView} />
+          ))}
+        </div>
 
-                    {/* Progress bar */}
-                    <div style={{ height: 4, borderRadius: 2, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
-                      <motion.div
-                        initial={{ width: 0 }}
-                        animate={inView ? { width: `${skill.level}%` } : { width: 0 }}
-                        transition={{ duration: 1.2, delay: ci * 0.15 + si * 0.07 + 0.3, ease: "easeOut" }}
-                        className="skill-bar-fill"
-                        style={{
-                          height: "100%",
-                          borderRadius: 2,
-                          background: `linear-gradient(90deg, ${colors.text}, ${colors.text}99)`,
-                          boxShadow: `0 0 10px ${colors.glow}`,
-                          transition: "box-shadow 0.3s",
-                        }}
-                      />
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          );
-        })}
-
-        {/* Skill planet decoration */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={inView ? { opacity: 1 } : {}}
-          transition={{ delay: 0.5 }}
-          style={{ textAlign: "center", marginTop: "4rem", position: "relative" }}
+          transition={{ delay: 0.8 }}
+          style={{ marginTop: "4rem", textAlign: "center" }}
         >
-          <div style={{ display: "flex", justifyContent: "center", gap: "3rem", flexWrap: "wrap" }}>
-            {[
-              { label: "Languages", count: data.skills.filter(s => s.category === "Languages").length, icon: "🔤" },
-              { label: "Security", count: data.skills.filter(s => s.category === "Security").length, icon: "🛡️" },
-              { label: "Frameworks", count: data.skills.filter(s => ["Frontend","Backend"].includes(s.category)).length, icon: "⚙️" },
-              { label: "Tools", count: data.skills.filter(s => ["Systems","Tools"].includes(s.category)).length, icon: "🔧" },
-            ].map((cat) => (
-              <motion.div
-                key={cat.label}
-                whileHover={{ scale: 1.1, y: -6 }}
-                style={{
-                  textAlign: "center",
-                  padding: "1.5rem 2rem",
-                  borderRadius: 16,
-                  background: "rgba(255,255,255,0.03)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                }}
+          <div style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.3)", letterSpacing: "0.25em", fontFamily: "monospace", marginBottom: "1.5rem" }}>FULL ECOSYSTEM</div>
+          <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", justifyContent: "center" }}>
+            {["Python", "C", "Java", "JavaScript", "TypeScript", "React", "Node.js", "Linux", "Docker", "Git", "PostgreSQL", "MongoDB", "Metasploit", "Burp Suite", "Wireshark", "Nmap", "Bash", "AWS", "Nginx", "GDB", "Ghidra", "VSCode"].map((tech, i) => (
+              <motion.span
+                key={tech}
+                initial={{ opacity: 0, scale: 0.8 }}
+                animate={inView ? { opacity: 1, scale: 1 } : {}}
+                transition={{ delay: 0.9 + i * 0.03 }}
+                whileHover={{ scale: 1.12, y: -4 }}
+                style={{ padding: "0.4rem 1rem", borderRadius: 99, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.08)", color: "rgba(255,255,255,0.6)", fontSize: "0.82rem", fontWeight: 500, cursor: "default" }}
               >
-                <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>{cat.icon}</div>
-                <div style={{ fontSize: "1.8rem", fontWeight: 900, color: "#8ab4f8", fontFamily: "monospace" }}>{cat.count}+</div>
-                <div style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.5)", letterSpacing: "0.1em" }}>{cat.label}</div>
-              </motion.div>
+                {tech}
+              </motion.span>
             ))}
           </div>
         </motion.div>
       </div>
     </section>
+  );
+}
+
+function SkillCard({ skill, delay, inView }: { skill: Skill; delay: number; inView: boolean }) {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ delay, duration: 0.6, type: "spring", stiffness: 100 }}
+      whileHover={{ y: -6, scale: 1.02 }}
+      onHoverStart={() => setHovered(true)}
+      onHoverEnd={() => setHovered(false)}
+      style={{
+        padding: "1.5rem", borderRadius: 16, background: "rgba(255,255,255,0.02)",
+        border: `1px solid ${hovered ? skill.color + "50" : "rgba(255,255,255,0.07)"}`,
+        boxShadow: hovered ? `0 20px 50px ${skill.color}15, 0 0 0 1px ${skill.color}20` : "none",
+        transition: "border 0.3s, box-shadow 0.3s", cursor: "default",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", gap: "1rem", marginBottom: "1.1rem" }}>
+        <div style={{
+          width: 44, height: 44, borderRadius: 11,
+          background: `${skill.color}18`, border: `1px solid ${skill.color}35`,
+          display: "flex", alignItems: "center", justifyContent: "center",
+          fontSize: skill.icon.length <= 2 ? "1.3rem" : "0.72rem",
+          fontFamily: "monospace", color: skill.color, fontWeight: 800, flexShrink: 0,
+        }}>
+          {skill.icon}
+        </div>
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <div style={{ fontWeight: 700, fontSize: "0.95rem", color: "rgba(255,255,255,0.9)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{skill.name}</div>
+          <div style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.35)", letterSpacing: "0.15em", fontFamily: "monospace", marginTop: "0.1rem", textTransform: "uppercase" }}>{skill.category}</div>
+        </div>
+        <div style={{ fontSize: "0.88rem", fontWeight: 900, color: skill.color, fontFamily: "monospace" }}>{skill.level}%</div>
+      </div>
+
+      <div style={{ height: 5, borderRadius: 99, background: "rgba(255,255,255,0.06)", overflow: "hidden" }}>
+        <motion.div
+          initial={{ width: 0 }}
+          animate={inView ? { width: `${skill.level}%` } : {}}
+          transition={{ duration: 1.2, delay: delay + 0.3, ease: [0.4, 0, 0.2, 1] }}
+          style={{ height: "100%", borderRadius: 99, background: `linear-gradient(90deg, ${skill.color}88, ${skill.color})`, boxShadow: `0 0 10px ${skill.color}60` }}
+        />
+      </div>
+    </motion.div>
   );
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { motion, useMotionValue, useTransform } from "framer-motion";
+import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
+import GlitchText from "./GlitchText";
 import type { PortfolioData } from "../data/portfolio";
 
 interface Props {
@@ -7,239 +8,204 @@ interface Props {
 }
 
 const nasaImages = [
-  "https://apod.nasa.gov/apod/image/2401/M42_Spitzer_1019.jpg",
   "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?w=1920&q=80",
   "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?w=1920&q=80",
   "https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1920&q=80",
   "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80",
+  "https://images.unsplash.com/photo-1484600899469-230e8d1d59c0?w=1920&q=80",
+  "https://images.unsplash.com/photo-1543722530-d2c3201371e7?w=1920&q=80",
 ];
 
 export default function HeroSection({ data }: Props) {
   const [taglineIndex, setTaglineIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState("");
+  const [isErasing, setIsErasing] = useState(false);
   const [imgIndex, setImgIndex] = useState(0);
+  const sectionRef = useRef<HTMLElement>(null);
+
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
-  const rotateX = useTransform(mouseY, [-300, 300], [8, -8]);
-  const rotateY = useTransform(mouseX, [-300, 300], [-8, 8]);
+  const smoothX = useSpring(mouseX, { stiffness: 50, damping: 20 });
+  const smoothY = useSpring(mouseY, { stiffness: 50, damping: 20 });
+  const rotateX = useTransform(smoothY, [-400, 400], [6, -6]);
+  const rotateY = useTransform(smoothX, [-400, 400], [-6, 6]);
 
-  // Typewriter effect
+  // Typewriter with erase effect
   useEffect(() => {
     const tagline = data.taglines[taglineIndex];
     let i = 0;
-    setDisplayedText("");
-    const interval = setInterval(() => {
-      if (i < tagline.length) {
-        setDisplayedText(tagline.slice(0, i + 1));
-        i++;
+    let erasing = false;
+    let current = "";
+
+    const tick = () => {
+      if (!erasing) {
+        if (i < tagline.length) {
+          current = tagline.slice(0, i + 1);
+          setDisplayedText(current);
+          i++;
+          return setTimeout(tick, 65);
+        } else {
+          return setTimeout(() => {
+            erasing = true;
+            setIsErasing(true);
+            tick();
+          }, 2000);
+        }
       } else {
-        clearInterval(interval);
-        setTimeout(() => {
+        if (i > 0) {
+          i--;
+          current = tagline.slice(0, i);
+          setDisplayedText(current);
+          return setTimeout(tick, 30);
+        } else {
+          erasing = false;
+          setIsErasing(false);
           setTaglineIndex((prev) => (prev + 1) % data.taglines.length);
-        }, 2000);
+        }
       }
-    }, 60);
-    return () => clearInterval(interval);
+    };
+
+    const timeout = setTimeout(tick, 100);
+    return () => clearTimeout(timeout);
   }, [taglineIndex, data.taglines]);
 
-  // Bg image rotation
   useEffect(() => {
-    const interval = setInterval(() => {
-      setImgIndex((i) => (i + 1) % nasaImages.length);
-    }, 6000);
-    return () => clearInterval(interval);
+    const id = setInterval(() => setImgIndex((i) => (i + 1) % nasaImages.length), 5000);
+    return () => clearInterval(id);
   }, []);
 
-  const handleMouseMove = (e: React.MouseEvent) => {
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     mouseX.set(e.clientX - rect.left - rect.width / 2);
     mouseY.set(e.clientY - rect.top - rect.height / 2);
   };
 
-  const scrollToAbout = () => {
-    document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 
   return (
     <section
       id="hero"
+      ref={sectionRef}
       onMouseMove={handleMouseMove}
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "center",
-        justifyContent: "center",
-        position: "relative",
-        overflow: "hidden",
-        padding: "2rem",
-      }}
+      style={{ minHeight: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", position: "relative", overflow: "hidden", padding: "7rem 2rem 4rem" }}
     >
-      {/* NASA space background */}
+      {/* NASA background slideshow */}
       {nasaImages.map((src, i) => (
         <motion.div
           key={src}
-          animate={{ opacity: i === imgIndex ? 0.18 : 0 }}
-          transition={{ duration: 2 }}
-          style={{
-            position: "absolute",
-            inset: 0,
-            backgroundImage: `url(${src})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            zIndex: 1,
-          }}
+          animate={{ opacity: i === imgIndex ? 0.22 : 0, scale: i === imgIndex ? 1.05 : 1 }}
+          transition={{ duration: 2.5, ease: "easeInOut" }}
+          style={{ position: "absolute", inset: 0, backgroundImage: `url(${src})`, backgroundSize: "cover", backgroundPosition: "center", zIndex: 1 }}
         />
       ))}
 
-      {/* Gradient overlays */}
+      {/* Layered gradients */}
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 100% 80% at 50% 30%, rgba(30,10,100,0.6) 0%, rgba(6,8,18,0.97) 70%)", zIndex: 2 }} />
+      <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: "50%", background: "linear-gradient(to top, hsl(220 20% 6%) 0%, transparent 100%)", zIndex: 3 }} />
+
+      {/* Animated grid overlay */}
       <div style={{
-        position: "absolute",
-        inset: 0,
-        background: "radial-gradient(ellipse 80% 60% at 50% 40%, rgba(30,10,80,0.5) 0%, rgba(6,8,18,0.95) 70%)",
-        zIndex: 2,
-      }} />
-      <div style={{
-        position: "absolute",
-        bottom: 0,
-        left: 0,
-        right: 0,
-        height: "40%",
-        background: "linear-gradient(to top, rgba(6,8,18,1) 0%, transparent 100%)",
-        zIndex: 3,
+        position: "absolute", inset: 0, zIndex: 2, opacity: 0.03,
+        backgroundImage: "linear-gradient(rgba(138,180,248,1) 1px, transparent 1px), linear-gradient(90deg, rgba(138,180,248,1) 1px, transparent 1px)",
+        backgroundSize: "60px 60px",
       }} />
 
-      {/* Orbiting planet decoration */}
-      <div style={{ position: "absolute", top: "15%", right: "8%", zIndex: 4 }}>
-        <motion.div
-          animate={{ rotate: 360 }}
-          transition={{ duration: 60, repeat: Infinity, ease: "linear" }}
-          style={{ width: 160, height: 160, position: "relative" }}
-        >
-          {/* Planet */}
-          <div style={{
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%,-50%)",
-            width: 60,
-            height: 60,
-            borderRadius: "50%",
-            background: "radial-gradient(circle at 35% 35%, #9b6fd4, #4a1a8a)",
-            boxShadow: "0 0 30px rgba(155,111,212,0.6), inset -10px -10px 20px rgba(0,0,0,0.5)",
-          }} />
-          {/* Ring */}
-          <div style={{
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-            transform: "translate(-50%,-50%) rotateX(75deg)",
-            width: 100,
-            height: 100,
-            borderRadius: "50%",
-            border: "2px solid rgba(155,111,212,0.4)",
-            boxShadow: "0 0 10px rgba(155,111,212,0.3)",
-          }} />
-          {/* Moon */}
-          <motion.div
-            style={{
-              position: "absolute",
-              top: 5,
-              left: "50%",
-              width: 14,
-              height: 14,
-              borderRadius: "50%",
-              background: "radial-gradient(circle at 35% 35%, #e0d8ff, #a090c0)",
-              marginLeft: -7,
-              boxShadow: "0 0 10px rgba(200,180,255,0.6)",
-            }}
-          />
-        </motion.div>
-      </div>
-
-      {/* UFO accent */}
+      {/* Saturn-like planet */}
       <motion.div
-        animate={{ x: [0, 80, -40, 0], y: [0, -20, 10, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
-        style={{ position: "absolute", top: "20%", left: "5%", zIndex: 4, fontSize: "2.5rem", filter: "drop-shadow(0 0 15px rgba(100,255,100,0.7))" }}
+        animate={{ rotate: 360 }}
+        transition={{ duration: 80, repeat: Infinity, ease: "linear" }}
+        style={{ position: "absolute", top: "8%", right: "5%", zIndex: 4, width: 180, height: 180 }}
       >
-        🛸
+        <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%)", width: 70, height: 70, borderRadius: "50%", background: "radial-gradient(circle at 35% 30%, #c084fc, #6b21a8)", boxShadow: "0 0 40px rgba(192,132,252,0.5), inset -8px -8px 20px rgba(0,0,0,0.6)" }} />
+        <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%) rotateX(72deg)", width: 130, height: 130, borderRadius: "50%", border: "3px solid rgba(192,132,252,0.3)", boxShadow: "0 0 12px rgba(192,132,252,0.2)" }} />
+        <div style={{ position: "absolute", top: "50%", left: "50%", transform: "translate(-50%,-50%) rotateX(72deg)", width: 110, height: 110, borderRadius: "50%", border: "1px solid rgba(192,132,252,0.15)" }} />
+        {/* Moon */}
+        <div style={{ position: "absolute", top: 10, left: "50%", marginLeft: -8, width: 16, height: 16, borderRadius: "50%", background: "radial-gradient(circle at 35% 35%, #e8d5ff, #a78bfa)", boxShadow: "0 0 12px rgba(167,139,250,0.7)" }} />
       </motion.div>
 
-      {/* Main content */}
+      {/* UFO floating left */}
       <motion.div
-        style={{ position: "relative", zIndex: 5, textAlign: "center", maxWidth: 900, rotateX, rotateY }}
-        initial={{ opacity: 0, y: 60 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1, delay: 0.2 }}
+        animate={{ x: [0, 60, -30, 0], y: [0, -25, 15, 0], rotate: [0, 5, -3, 0] }}
+        transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+        style={{ position: "absolute", top: "18%", left: "4%", zIndex: 4 }}
       >
-        {/* Badge */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.4 }}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: "0.5rem",
-            padding: "0.4rem 1rem",
-            borderRadius: 99,
-            background: "rgba(138,180,248,0.1)",
-            border: "1px solid rgba(138,180,248,0.25)",
-            marginBottom: "2rem",
-            fontSize: "0.8rem",
-            color: "#8ab4f8",
-            letterSpacing: "0.15em",
-            fontWeight: 500,
-          }}
+          animate={{ filter: ["drop-shadow(0 0 10px rgba(100,255,100,0.5))", "drop-shadow(0 0 25px rgba(100,255,100,0.9))", "drop-shadow(0 0 10px rgba(100,255,100,0.5))"] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)" }}
         >
-          <motion.span
-            animate={{ scale: [1, 1.3, 1] }}
-            transition={{ duration: 2, repeat: Infinity }}
-            style={{ display: "inline-block", width: 8, height: 8, borderRadius: "50%", background: "#8ab4f8" }}
-          />
-          AVAILABLE FOR OPPORTUNITIES
+          🛸
+        </motion.div>
+      </motion.div>
+
+      {/* Rocket in corner */}
+      <motion.div
+        animate={{ y: [0, -15, 0] }}
+        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+        style={{ position: "absolute", bottom: "15%", right: "4%", zIndex: 4, fontSize: "2rem", opacity: 0.6, filter: "drop-shadow(0 0 12px rgba(255,150,50,0.7))" }}
+      >
+        🚀
+      </motion.div>
+
+      {/* Main content with 3D tilt */}
+      <motion.div
+        style={{ position: "relative", zIndex: 5, textAlign: "center", maxWidth: 950, rotateX, rotateY, transformStyle: "preserve-3d" }}
+        initial={{ opacity: 0, y: 80 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 1.2, ease: [0.23, 1, 0.32, 1] }}
+      >
+        {/* Status badge */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.8, y: -20 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          style={{ display: "inline-flex", alignItems: "center", gap: "0.6rem", padding: "0.45rem 1.1rem", borderRadius: 99, background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.25)", marginBottom: "2rem", fontSize: "0.78rem", color: "#34d399", letterSpacing: "0.18em", fontWeight: 600, fontFamily: "monospace" }}
+        >
+          <motion.span animate={{ opacity: [1, 0, 1], scale: [1, 1.5, 1] }} transition={{ duration: 1.5, repeat: Infinity }} style={{ display: "inline-block", width: 7, height: 7, borderRadius: "50%", background: "#34d399", boxShadow: "0 0 8px #34d399" }} />
+          SYSTEMS ONLINE · OPEN TO WORK
         </motion.div>
 
-        {/* Name */}
+        {/* Name with glitch */}
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.5 }}
-          style={{
-            fontSize: "clamp(3rem, 10vw, 7rem)",
-            fontWeight: 900,
-            lineHeight: 1.05,
-            marginBottom: "0.5rem",
-            letterSpacing: "-0.02em",
-          }}
+          transition={{ delay: 0.4, duration: 0.9 }}
+          style={{ fontSize: "clamp(3.5rem, 11vw, 8rem)", fontWeight: 900, lineHeight: 0.95, marginBottom: "1rem", letterSpacing: "-0.03em" }}
         >
-          <span style={{
-            background: "linear-gradient(135deg, #ffffff 0%, #8ab4f8 40%, #c084fc 70%, #80deea 100%)",
-            WebkitBackgroundClip: "text",
-            WebkitTextFillColor: "transparent",
-            backgroundClip: "text",
-          }}>
-            {data.name}
-          </span>
+          <GlitchText
+            text="Shashank"
+            style={{
+              display: "block",
+              background: "linear-gradient(135deg, #ffffff 0%, #8ab4f8 50%, #c084fc 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+              filter: "drop-shadow(0 0 40px rgba(138,180,248,0.3))",
+            }}
+            interval={6000}
+          />
+          <GlitchText
+            text="Daksh"
+            style={{
+              display: "block",
+              background: "linear-gradient(135deg, #c084fc 0%, #80deea 60%, #8ab4f8 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+              backgroundClip: "text",
+            }}
+            interval={9000}
+          />
         </motion.h1>
 
-        {/* Tagline typewriter */}
+        {/* Typewriter */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.7 }}
-          style={{
-            fontSize: "clamp(1.1rem, 3vw, 1.8rem)",
-            fontWeight: 600,
-            color: "#8ab4f8",
-            minHeight: "2.5rem",
-            marginBottom: "1.5rem",
-            fontFamily: "monospace",
-            letterSpacing: "0.05em",
-          }}
+          style={{ fontSize: "clamp(1rem, 2.5vw, 1.6rem)", fontWeight: 600, minHeight: "2.2rem", marginBottom: "1.75rem", fontFamily: "monospace", letterSpacing: "0.03em" }}
         >
-          <span className="typing-cursor">{displayedText}</span>
+          <span style={{ color: "#8ab4f8" }}>{displayedText}</span>
+          <span style={{ color: isErasing ? "#f87171" : "#34d399", animation: "blink 1s infinite" }}>▋</span>
         </motion.div>
 
         {/* Bio */}
@@ -247,56 +213,41 @@ export default function HeroSection({ data }: Props) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.8 }}
-          style={{
-            fontSize: "clamp(1rem, 2vw, 1.15rem)",
-            color: "rgba(255,255,255,0.65)",
-            maxWidth: 600,
-            margin: "0 auto 3rem",
-            lineHeight: 1.7,
-          }}
+          style={{ fontSize: "clamp(1rem, 1.8vw, 1.2rem)", color: "rgba(255,255,255,0.62)", maxWidth: 650, margin: "0 auto 2.5rem", lineHeight: 1.75 }}
         >
           {data.bio}
         </motion.p>
 
-        {/* Stats */}
+        {/* Stats row */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ delay: 0.9 }}
-          style={{ display: "flex", gap: "2rem", justifyContent: "center", flexWrap: "wrap", marginBottom: "3rem" }}
+          style={{ display: "flex", gap: "1.5rem", justifyContent: "center", flexWrap: "wrap", marginBottom: "3rem" }}
         >
           {[
-            { label: "CVEs Published", value: "5+" },
-            { label: "Projects Built", value: "30+" },
-            { label: "Shows Performed", value: "50+" },
-            { label: "GitHub Stars", value: "500+" },
-          ].map((stat, i) => (
+            { value: "5+", label: "CVEs", icon: "🔒" },
+            { value: "30+", label: "Projects", icon: "🚀" },
+            { value: "50+", label: "Shows", icon: "🎤" },
+            { value: "500+", label: "Stars", icon: "⭐" },
+            { value: "10K+", label: "Bounties", icon: "💰" },
+          ].map((s, i) => (
             <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 1 + i * 0.1 }}
-              whileHover={{ scale: 1.1, y: -5 }}
-              style={{
-                textAlign: "center",
-                padding: "1rem 1.5rem",
-                borderRadius: 12,
-                background: "rgba(138,180,248,0.06)",
-                border: "1px solid rgba(138,180,248,0.12)",
-                backdropFilter: "blur(10px)",
-              }}
+              key={s.label}
+              initial={{ opacity: 0, scale: 0.7, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ delay: 1 + i * 0.08, type: "spring", stiffness: 200 }}
+              whileHover={{ scale: 1.12, y: -6, boxShadow: "0 0 30px rgba(138,180,248,0.3)" }}
+              style={{ textAlign: "center", padding: "1rem 1.25rem", borderRadius: 14, background: "rgba(138,180,248,0.06)", border: "1px solid rgba(138,180,248,0.14)", backdropFilter: "blur(12px)", cursor: "default", minWidth: 90 }}
             >
-              <div style={{ fontSize: "1.8rem", fontWeight: 900, color: "#8ab4f8", fontFamily: "monospace" }}>
-                {stat.value}
-              </div>
-              <div style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.5)", letterSpacing: "0.1em", marginTop: "0.2rem" }}>
-                {stat.label}
-              </div>
+              <div style={{ fontSize: "1.1rem", marginBottom: "0.15rem" }}>{s.icon}</div>
+              <div style={{ fontSize: "1.6rem", fontWeight: 900, color: "#8ab4f8", fontFamily: "monospace", lineHeight: 1 }}>{s.value}</div>
+              <div style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.4)", letterSpacing: "0.12em", marginTop: "0.2rem" }}>{s.label}</div>
             </motion.div>
           ))}
         </motion.div>
 
-        {/* CTA Buttons */}
+        {/* CTA buttons */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -304,43 +255,30 @@ export default function HeroSection({ data }: Props) {
           style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}
         >
           <motion.button
-            whileHover={{ scale: 1.05, boxShadow: "0 0 40px rgba(138,180,248,0.5)" }}
-            whileTap={{ scale: 0.97 }}
-            onClick={scrollToAbout}
-            style={{
-              padding: "0.9rem 2.5rem",
-              borderRadius: 12,
-              background: "linear-gradient(135deg, #8ab4f8, #c084fc)",
-              border: "none",
-              color: "#000",
-              fontFamily: "inherit",
-              fontWeight: 700,
-              fontSize: "1rem",
-              cursor: "pointer",
-              letterSpacing: "0.05em",
-            }}
+            onClick={() => scrollTo("about")}
+            whileHover={{ scale: 1.06, boxShadow: "0 0 50px rgba(138,180,248,0.6), 0 0 100px rgba(138,180,248,0.2)" }}
+            whileTap={{ scale: 0.96 }}
+            style={{ padding: "1rem 2.75rem", borderRadius: 14, background: "linear-gradient(135deg, #8ab4f8 0%, #c084fc 100%)", border: "none", color: "#050810", fontFamily: "inherit", fontWeight: 800, fontSize: "1rem", cursor: "pointer", letterSpacing: "0.04em" }}
           >
-            Explore My Universe ✦
+            Explore ✦
           </motion.button>
           <motion.a
-            href={`mailto:${data.email}`}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
-            style={{
-              padding: "0.9rem 2.5rem",
-              borderRadius: 12,
-              background: "transparent",
-              border: "1px solid rgba(138,180,248,0.4)",
-              color: "#8ab4f8",
-              textDecoration: "none",
-              fontWeight: 600,
-              fontSize: "1rem",
-              cursor: "pointer",
-              letterSpacing: "0.05em",
-              display: "inline-block",
-            }}
+            href={`https://github.com/${data.github}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            whileHover={{ scale: 1.06, borderColor: "rgba(138,180,248,0.8)", color: "#fff" }}
+            whileTap={{ scale: 0.96 }}
+            style={{ padding: "1rem 2.75rem", borderRadius: 14, background: "transparent", border: "1px solid rgba(138,180,248,0.3)", color: "#8ab4f8", textDecoration: "none", fontWeight: 700, fontSize: "1rem", letterSpacing: "0.04em", display: "inline-flex", alignItems: "center", gap: "0.5rem", transition: "all 0.3s" }}
           >
-            Get in Touch →
+            🐙 Shak-Corp
+          </motion.a>
+          <motion.a
+            href={`mailto:${data.email}`}
+            whileHover={{ scale: 1.06 }}
+            whileTap={{ scale: 0.96 }}
+            style={{ padding: "1rem 2.75rem", borderRadius: 14, background: "rgba(52,211,153,0.08)", border: "1px solid rgba(52,211,153,0.3)", color: "#34d399", textDecoration: "none", fontWeight: 700, fontSize: "1rem", letterSpacing: "0.04em", display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
+          >
+            Contact →
           </motion.a>
         </motion.div>
       </motion.div>
@@ -349,72 +287,32 @@ export default function HeroSection({ data }: Props) {
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ delay: 1.5 }}
-        style={{
-          position: "absolute",
-          bottom: "2rem",
-          left: "50%",
-          transform: "translateX(-50%)",
-          zIndex: 5,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: "0.5rem",
-          color: "rgba(255,255,255,0.4)",
-          fontSize: "0.7rem",
-          letterSpacing: "0.2em",
-        }}
+        transition={{ delay: 2 }}
+        onClick={() => scrollTo("about")}
+        style={{ position: "absolute", bottom: "2.5rem", left: "50%", transform: "translateX(-50%)", zIndex: 5, cursor: "pointer", display: "flex", flexDirection: "column", alignItems: "center", gap: "0.5rem" }}
       >
-        <span>SCROLL</span>
+        <span style={{ fontSize: "0.65rem", letterSpacing: "0.3em", color: "rgba(255,255,255,0.3)", fontFamily: "monospace" }}>SCROLL</span>
         <motion.div
           animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 1.5, repeat: Infinity }}
-          style={{
-            width: 24,
-            height: 40,
-            border: "1px solid rgba(138,180,248,0.3)",
-            borderRadius: 12,
-            display: "flex",
-            justifyContent: "center",
-            paddingTop: "0.3rem",
-          }}
+          transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+          style={{ width: 22, height: 38, border: "1px solid rgba(138,180,248,0.25)", borderRadius: 11, display: "flex", justifyContent: "center", paddingTop: 6 }}
         >
           <motion.div
-            animate={{ y: [0, 14, 0], opacity: [1, 0.3, 1] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            style={{ width: 4, height: 8, borderRadius: 2, background: "#8ab4f8" }}
+            animate={{ y: [0, 12, 0], opacity: [0.8, 0.2, 0.8] }}
+            transition={{ duration: 1.8, repeat: Infinity }}
+            style={{ width: 3, height: 8, borderRadius: 2, background: "#8ab4f8" }}
           />
         </motion.div>
       </motion.div>
 
-      {/* Floating particles */}
-      {Array.from({ length: 20 }).map((_, i) => (
+      {/* Rising particles */}
+      {Array.from({ length: 25 }).map((_, i) => (
         <motion.div
-          key={i}
-          initial={{
-            x: `${Math.random() * 100}vw`,
-            y: "100vh",
-            opacity: 0,
-          }}
-          animate={{
-            y: "-20vh",
-            opacity: [0, 0.6, 0.6, 0],
-          }}
-          transition={{
-            duration: Math.random() * 10 + 10,
-            repeat: Infinity,
-            delay: Math.random() * 10,
-            ease: "linear",
-          }}
-          style={{
-            position: "absolute",
-            width: Math.random() * 3 + 1,
-            height: Math.random() * 3 + 1,
-            borderRadius: "50%",
-            background: ["#8ab4f8", "#c084fc", "#80deea", "#ffeb9c"][Math.floor(Math.random() * 4)],
-            zIndex: 4,
-            pointerEvents: "none",
-          }}
+          key={"p" + i}
+          initial={{ x: `${Math.random() * 100}vw`, y: "110vh", opacity: 0 }}
+          animate={{ y: "-15vh", opacity: [0, Math.random() * 0.5 + 0.1, Math.random() * 0.5 + 0.1, 0] }}
+          transition={{ duration: Math.random() * 12 + 10, repeat: Infinity, delay: Math.random() * 12, ease: "linear" }}
+          style={{ position: "absolute", width: Math.random() * 4 + 1, height: Math.random() * 4 + 1, borderRadius: "50%", background: ["#8ab4f8", "#c084fc", "#80deea", "#fbbf24", "#f87171"][Math.floor(Math.random() * 5)], zIndex: 4, pointerEvents: "none" }}
         />
       ))}
     </section>

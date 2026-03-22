@@ -2,242 +2,164 @@ import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import type { PortfolioData } from "../data/portfolio";
 
-interface Props {
-  data: PortfolioData;
-}
+interface Props { data: PortfolioData; }
 
 export default function ContactSection({ data }: Props) {
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-100px" });
-  const [copied, setCopied] = useState(false);
+  const inView = useInView(ref, { once: true, margin: "-80px" });
+  const [copied, setCopied] = useState<string | null>(null);
 
-  const copyEmail = () => {
-    navigator.clipboard.writeText(data.email);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+  const copy = (text: string, key: string) => {
+    navigator.clipboard.writeText(text).then(() => {
+      setCopied(key);
+      setTimeout(() => setCopied(null), 2000);
+    });
   };
 
-  const links = [
+  const contacts = [
     {
-      icon: "🐙",
-      label: "GitHub",
-      value: "@" + data.github,
-      url: `https://github.com/${data.github}`,
-      color: "#8ab4f8",
-    },
-    {
-      icon: "📸",
-      label: "Instagram",
-      value: "@" + data.instagram,
-      url: `https://instagram.com/${data.instagram}`,
-      color: "#c084fc",
-    },
-    {
+      id: "email",
       icon: "📧",
       label: "Email",
       value: data.email,
-      url: `mailto:${data.email}`,
+      display: data.email,
+      href: `mailto:${data.email}`,
+      cta: "Send a message",
+      desc: "Best way to reach me. I actually read my email.",
+      color: "#8ab4f8",
+    },
+    {
+      id: "github",
+      icon: "🐙",
+      label: "GitHub",
+      value: `https://github.com/${data.github}`,
+      display: `github.com/${data.github}`,
+      href: `https://github.com/${data.github}`,
+      cta: "View code",
+      desc: "Where the actual work lives. Stars are appreciated.",
       color: "#34d399",
-      action: copyEmail,
+    },
+    {
+      id: "instagram",
+      icon: "📸",
+      label: "Instagram",
+      value: `https://instagram.com/${data.instagram}`,
+      display: `@${data.instagram}`,
+      href: `https://instagram.com/${data.instagram}`,
+      cta: "See the chaos",
+      desc: "Comedy clips, music, and things I probably shouldn't post.",
+      color: "#c084fc",
     },
   ];
 
   return (
-    <section id="contact" style={{ padding: "8rem 2rem 6rem", position: "relative", overflow: "hidden" }}>
-      {/* Background nebula */}
-      <div style={{
-        position: "absolute",
-        left: "50%",
-        top: "50%",
-        transform: "translate(-50%,-50%)",
-        width: 800,
-        height: 800,
-        borderRadius: "50%",
-        background: "radial-gradient(circle, rgba(138,180,248,0.06) 0%, rgba(192,132,252,0.04) 40%, transparent 70%)",
-        pointerEvents: "none",
-      }} />
+    <section id="contact" style={{ padding: "9rem 2rem 6rem", position: "relative", overflow: "hidden" }}>
+      {/* Glow */}
+      <div style={{ position: "absolute", left: "50%", transform: "translateX(-50%)", top: "10%", width: 800, height: 600, borderRadius: "50%", background: "radial-gradient(circle, rgba(138,180,248,0.04) 0%, transparent 70%)", pointerEvents: "none" }} />
 
-      <div style={{ maxWidth: 900, margin: "0 auto" }} ref={ref}>
+      <div style={{ maxWidth: 1000, margin: "0 auto" }} ref={ref}>
+        {/* Header */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 50 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.8 }}
+          transition={{ duration: 0.9 }}
           style={{ textAlign: "center", marginBottom: "5rem" }}
         >
-          <span style={{ fontSize: "0.8rem", color: "#8ab4f8", letterSpacing: "0.3em", fontFamily: "monospace" }}>
-            05 — ESTABLISH CONTACT
-          </span>
-          <h2 style={{ fontSize: "clamp(2.5rem, 6vw, 4rem)", fontWeight: 800, marginTop: "0.5rem", marginBottom: "1rem" }}>
-            <span style={{
-              background: "linear-gradient(135deg, #fff 30%, #8ab4f8 100%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              backgroundClip: "text",
-            }}>
-              Get In Touch
-            </span>
+          <div style={{ display: "inline-flex", alignItems: "center", gap: "0.75rem", marginBottom: "1rem" }}>
+            <div style={{ height: 1, width: 40, background: "rgba(138,180,248,0.4)" }} />
+            <span style={{ fontSize: "0.75rem", color: "#8ab4f8", letterSpacing: "0.35em", fontFamily: "monospace" }}>06 — REACH OUT</span>
+            <div style={{ height: 1, width: 40, background: "rgba(138,180,248,0.4)" }} />
+          </div>
+          <h2 style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)", fontWeight: 900, letterSpacing: "-0.02em" }}>
+            <span style={{ background: "linear-gradient(135deg, #fff 20%, #8ab4f8 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Let's Build</span>
+            <br />
+            <span style={{ background: "linear-gradient(135deg, #c084fc 0%, #34d399 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text" }}>Something Real</span>
           </h2>
-          <p style={{ color: "rgba(255,255,255,0.55)", fontSize: "1.05rem", maxWidth: 500, margin: "0 auto" }}>
-            Whether you want to collaborate on a project, book me for a show, or just geek out about space — I'm always up for a conversation.
+          <p style={{ color: "rgba(255,255,255,0.55)", maxWidth: 560, margin: "1rem auto 0", lineHeight: 1.8, fontSize: "1.05rem" }}>
+            Whether it's a collab, an opportunity, a bug bounty tip, or just wanting to talk code and comedy — I'm down. 
+            I don't ghostread emails. Promise.
           </p>
         </motion.div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4rem", alignItems: "center" }}>
-          {/* Left: CTA */}
-          <motion.div
-            initial={{ opacity: 0, x: -40 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ delay: 0.2, duration: 0.8 }}
-          >
-            <h3 style={{ fontSize: "1.5rem", fontWeight: 700, marginBottom: "1rem", color: "white" }}>
-              Let's Build Something Extraordinary
-            </h3>
-            <p style={{ color: "rgba(255,255,255,0.6)", lineHeight: 1.8, marginBottom: "2rem" }}>
-              From securing critical infrastructure to writing jokes that make developers laugh — I bring the same passion and precision to everything I do.
-            </p>
-
-            <motion.a
-              href={`mailto:${data.email}`}
-              whileHover={{ scale: 1.04, boxShadow: "0 0 50px rgba(138,180,248,0.4)" }}
-              whileTap={{ scale: 0.98 }}
-              style={{
-                display: "inline-block",
-                padding: "1rem 2.5rem",
-                borderRadius: 12,
-                background: "linear-gradient(135deg, #8ab4f8, #c084fc)",
-                color: "#000",
-                textDecoration: "none",
-                fontWeight: 700,
-                fontSize: "1rem",
-                letterSpacing: "0.05em",
-                marginBottom: "2rem",
-              }}
+        {/* Contact cards */}
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "1.5rem", marginBottom: "4rem" }}>
+          {contacts.map((c, i) => (
+            <motion.div
+              key={c.id}
+              initial={{ opacity: 0, y: 40 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ delay: 0.2 + i * 0.12, duration: 0.7, type: "spring", stiffness: 100 }}
+              whileHover={{ y: -10, boxShadow: `0 30px 70px ${c.color}15` }}
+              style={{ borderRadius: 20, background: "rgba(255,255,255,0.02)", border: `1px solid ${c.color}20`, padding: "2rem", display: "flex", flexDirection: "column", gap: "1rem" }}
             >
-              📧 Send a Transmission
-            </motion.a>
-
-            <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
-              {[
-                { label: "💻 Open to Work", desc: "Available for projects" },
-                { label: "🎤 Book a Show", desc: "Stand-up & performances" },
-                { label: "🤝 Collaborate", desc: "OSS & research" },
-              ].map((item) => (
-                <motion.div
-                  key={item.label}
-                  whileHover={{ scale: 1.05, y: -3 }}
-                  style={{
-                    padding: "0.75rem 1rem",
-                    borderRadius: 10,
-                    background: "rgba(255,255,255,0.03)",
-                    border: "1px solid rgba(255,255,255,0.08)",
-                    fontSize: "0.8rem",
-                  }}
-                >
-                  <div style={{ color: "white", fontWeight: 600, marginBottom: "0.15rem" }}>{item.label}</div>
-                  <div style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.72rem" }}>{item.desc}</div>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
-
-          {/* Right: Contact cards */}
-          <motion.div
-            initial={{ opacity: 0, x: 40 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            style={{ display: "flex", flexDirection: "column", gap: "1rem" }}
-          >
-            {links.map((link, i) => (
-              <motion.a
-                key={link.label}
-                href={link.url}
-                target={link.label !== "Email" ? "_blank" : undefined}
-                rel="noopener noreferrer"
-                onClick={link.action}
-                initial={{ opacity: 0, x: 30 }}
-                animate={inView ? { opacity: 1, x: 0 } : {}}
-                transition={{ delay: 0.4 + i * 0.1 }}
-                whileHover={{ scale: 1.03, x: 8 }}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: "1.25rem",
-                  padding: "1.5rem",
-                  borderRadius: 14,
-                  background: "rgba(255,255,255,0.03)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  textDecoration: "none",
-                  cursor: "pointer",
-                  transition: "all 0.3s ease",
-                }}
-              >
-                <div style={{
-                  width: 52,
-                  height: 52,
-                  borderRadius: 12,
-                  background: `${link.color}15`,
-                  border: `1px solid ${link.color}30`,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "1.6rem",
-                  flexShrink: 0,
-                }}>
-                  {link.icon}
+              <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
+                <div style={{ width: 52, height: 52, borderRadius: 13, background: `${c.color}12`, border: `1px solid ${c.color}30`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.5rem" }}>
+                  {c.icon}
                 </div>
                 <div>
-                  <div style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.4)", letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: "0.15rem" }}>
-                    {link.label}
-                  </div>
-                  <div style={{ fontSize: "1rem", fontWeight: 600, color: link.color, fontFamily: "monospace" }}>
-                    {link.label === "Email" && copied ? "✓ Copied!" : link.value}
-                  </div>
+                  <div style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.35)", letterSpacing: "0.2em", fontFamily: "monospace", textTransform: "uppercase" }}>{c.label}</div>
+                  <div style={{ fontWeight: 700, color: c.color, fontSize: "0.9rem", fontFamily: "monospace", marginTop: "0.1rem" }}>{c.display}</div>
                 </div>
-                <div style={{ marginLeft: "auto", color: link.color, opacity: 0.6, fontSize: "1.2rem" }}>
-                  ↗
-                </div>
-              </motion.a>
-            ))}
+              </div>
 
-            {/* Space image */}
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              style={{
-                borderRadius: 14,
-                overflow: "hidden",
-                height: 160,
-                position: "relative",
-              }}
-            >
-              <img
-                src="https://images.unsplash.com/photo-1446941611757-91d2c3bd3d45?w=600&q=80"
-                alt="Space"
-                style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.6 }}
-              />
-              <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(6,8,18,0.6), transparent)" }} />
-              <div style={{
-                position: "absolute",
-                bottom: "1rem",
-                left: "1rem",
-                fontFamily: "monospace",
-                fontSize: "0.75rem",
-                color: "rgba(255,255,255,0.7)",
-                letterSpacing: "0.15em",
-              }}>
-                📍 {data.location}
+              <p style={{ fontSize: "0.87rem", color: "rgba(255,255,255,0.55)", lineHeight: 1.7, margin: 0 }}>{c.desc}</p>
+
+              <div style={{ display: "flex", gap: "0.7rem", marginTop: "auto" }}>
+                <motion.a
+                  href={c.href}
+                  target={c.id !== "email" ? "_blank" : undefined}
+                  rel="noopener noreferrer"
+                  whileHover={{ scale: 1.04, boxShadow: `0 0 25px ${c.color}30` }}
+                  whileTap={{ scale: 0.97 }}
+                  style={{ flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.4rem", padding: "0.7rem 1rem", borderRadius: 10, background: `${c.color}12`, border: `1px solid ${c.color}30`, color: c.color, textDecoration: "none", fontWeight: 700, fontSize: "0.85rem" }}
+                >
+                  {c.cta} ↗
+                </motion.a>
+                <motion.button
+                  onClick={() => copy(c.value, c.id)}
+                  whileHover={{ scale: 1.08 }}
+                  whileTap={{ scale: 0.93 }}
+                  title="Copy"
+                  style={{ width: 40, height: 40, borderRadius: 10, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer", fontSize: "1rem", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
+                >
+                  {copied === c.id ? "✓" : "📋"}
+                </motion.button>
               </div>
             </motion.div>
-          </motion.div>
+          ))}
         </div>
-      </div>
 
-      <style>{`
-        @media (max-width: 640px) {
-          #contact > div > div:last-child {
-            grid-template-columns: 1fr !important;
-          }
-        }
-      `}</style>
+        {/* Availability card */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={inView ? { opacity: 1, scale: 1 } : {}}
+          transition={{ delay: 0.7, duration: 0.8 }}
+          style={{ padding: "2.5rem", borderRadius: 20, background: "linear-gradient(135deg, rgba(138,180,248,0.06), rgba(192,132,252,0.06))", border: "1px solid rgba(138,180,248,0.15)", display: "flex", gap: "2rem", alignItems: "center", flexWrap: "wrap" }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "0.75rem", flexShrink: 0 }}>
+            <motion.div
+              animate={{ scale: [1, 1.3, 1], opacity: [0.8, 1, 0.8] }}
+              transition={{ duration: 2, repeat: Infinity }}
+              style={{ width: 12, height: 12, borderRadius: "50%", background: "#34d399", boxShadow: "0 0 12px #34d399" }}
+            />
+            <span style={{ fontWeight: 800, color: "#34d399", fontSize: "1rem" }}>Available</span>
+          </div>
+          <div style={{ flex: 1, minWidth: 200 }}>
+            <p style={{ margin: 0, fontSize: "0.95rem", color: "rgba(255,255,255,0.7)", lineHeight: 1.7 }}>
+              Open to freelance projects, security consulting, collaborations, and interesting full-time roles.
+              If you have a problem that needs solving — or a joke that needs workshopping — hit me up.
+            </p>
+          </div>
+          <motion.a
+            href={`mailto:${data.email}`}
+            whileHover={{ scale: 1.06, boxShadow: "0 0 40px rgba(138,180,248,0.4)" }}
+            whileTap={{ scale: 0.97 }}
+            style={{ padding: "0.9rem 2rem", borderRadius: 12, background: "linear-gradient(135deg, #8ab4f8, #c084fc)", color: "#050810", fontWeight: 800, fontSize: "0.95rem", textDecoration: "none", whiteSpace: "nowrap" }}
+          >
+            Say Hi →
+          </motion.a>
+        </motion.div>
+      </div>
     </section>
   );
 }

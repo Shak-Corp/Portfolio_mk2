@@ -4,65 +4,42 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer style={{
-      padding: "3rem 2rem",
-      borderTop: "1px solid rgba(255,255,255,0.06)",
-      position: "relative",
-      overflow: "hidden",
-    }}>
-      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1.5rem" }}>
-          {/* Brand */}
-          <div>
-            <div style={{ fontWeight: 800, fontSize: "1.1rem", marginBottom: "0.4rem" }}>
-              <span style={{ color: "#8ab4f8" }}>Shashank</span>
-              <span style={{ color: "rgba(255,255,255,0.3)" }}> Daksh</span>
-            </div>
-            <div style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.3)", fontFamily: "monospace" }}>
-              Developer · Hacker · Comedian · Musician
-            </div>
-          </div>
+    <footer style={{ padding: "3rem 2rem", borderTop: "1px solid rgba(255,255,255,0.05)", textAlign: "center" }}>
+      <div style={{ maxWidth: 900, margin: "0 auto" }}>
+        {/* Logo mark */}
+        <motion.div
+          whileHover={{ scale: 1.1 }}
+          style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, borderRadius: "50%", background: "rgba(138,180,248,0.08)", border: "1px solid rgba(138,180,248,0.2)", fontSize: "1.2rem", marginBottom: "1.5rem", cursor: "default" }}
+        >
+          🛸
+        </motion.div>
 
-          {/* Links */}
-          <div style={{ display: "flex", gap: "2rem", flexWrap: "wrap" }}>
-            {[
-              { label: "GitHub", url: "https://github.com/Shak-Corp" },
-              { label: "Instagram", url: "https://instagram.com/willgags" },
-              { label: "Email", url: "mailto:shashankk_daksh@protonmail.com" },
-            ].map((link) => (
-              <motion.a
-                key={link.label}
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                whileHover={{ y: -2, color: "#8ab4f8" }}
-                style={{
-                  color: "rgba(255,255,255,0.4)",
-                  textDecoration: "none",
-                  fontSize: "0.85rem",
-                  transition: "color 0.2s",
-                }}
-              >
-                {link.label}
-              </motion.a>
-            ))}
-          </div>
+        <p style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.35)", lineHeight: 1.7, margin: "0 0 1rem" }}>
+          Built by Shashank Daksh — developer by trade, comedian by choice, musician by accident.
+        </p>
 
-          {/* Credit */}
-          <div style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.25)", fontFamily: "monospace", textAlign: "right" }}>
-            <div>© {year} Shashank Daksh</div>
-            <div style={{ marginTop: "0.2rem" }}>Shak-Corp · All rights reserved</div>
-          </div>
+        <div style={{ display: "flex", gap: "1.5rem", justifyContent: "center", flexWrap: "wrap", marginBottom: "1.5rem" }}>
+          {[
+            { href: "https://github.com/Shak-Corp", label: "GitHub" },
+            { href: "https://instagram.com/willgags", label: "Instagram" },
+            { href: "mailto:shashankk_daksh@protonmail.com", label: "Email" },
+          ].map((l) => (
+            <motion.a
+              key={l.label}
+              href={l.href}
+              target={l.href.startsWith("http") ? "_blank" : undefined}
+              rel="noopener noreferrer"
+              whileHover={{ color: "#8ab4f8", y: -2 }}
+              style={{ color: "rgba(255,255,255,0.3)", textDecoration: "none", fontSize: "0.82rem", fontWeight: 600, transition: "color 0.2s" }}
+            >
+              {l.label}
+            </motion.a>
+          ))}
         </div>
 
-        {/* Bottom message */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          style={{ textAlign: "center", marginTop: "2rem", fontSize: "0.72rem", color: "rgba(255,255,255,0.18)", fontFamily: "monospace", letterSpacing: "0.2em" }}
-        >
-          BUILT WITH ♥ BY SHASHANK DAKSH · SHAK-CORP · {year}
-        </motion.div>
+        <p style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.2)", margin: 0, fontFamily: "monospace" }}>
+          © {year} Shashank Daksh — No AI was harmed in the writing of this bio.
+        </p>
       </div>
     </footer>
   );
