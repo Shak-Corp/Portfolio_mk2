@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { IconGithub, IconInstagram, IconMail, IconRocket } from "./Icons";
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -6,12 +7,28 @@ export default function Footer() {
   return (
     <footer style={{ padding: "3rem 2rem", borderTop: "1px solid rgba(255,255,255,0.05)", textAlign: "center" }}>
       <div style={{ maxWidth: 900, margin: "0 auto" }}>
-        {/* Logo mark */}
+        {/* Custom logo mark - orbiting dot SVG */}
         <motion.div
           whileHover={{ scale: 1.1 }}
-          style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, borderRadius: "50%", background: "rgba(138,180,248,0.08)", border: "1px solid rgba(138,180,248,0.2)", fontSize: "1.2rem", marginBottom: "1.5rem", cursor: "default" }}
+          style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 44, height: 44, borderRadius: "50%", background: "rgba(138,180,248,0.08)", border: "1px solid rgba(138,180,248,0.2)", marginBottom: "1.5rem", cursor: "default" }}
         >
-          🛸
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <motion.circle
+              cx="12" cy="12" r="10"
+              stroke="rgba(138,180,248,0.35)" strokeWidth="1"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+              style={{ transformOrigin: "12px 12px" }}
+            />
+            <circle cx="12" cy="12" r="3" fill="#8ab4f8" opacity="0.9" />
+            <motion.circle
+              cx="12" cy="2" r="2"
+              fill="#c084fc"
+              animate={{ rotate: 360 }}
+              transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+              style={{ transformOrigin: "12px 12px" }}
+            />
+          </svg>
         </motion.div>
 
         <p style={{ fontSize: "0.85rem", color: "rgba(255,255,255,0.35)", lineHeight: 1.7, margin: "0 0 1rem" }}>
@@ -20,19 +37,20 @@ export default function Footer() {
 
         <div style={{ display: "flex", gap: "1.5rem", justifyContent: "center", flexWrap: "wrap", marginBottom: "1.5rem" }}>
           {[
-            { href: "https://github.com/Shak-Corp", label: "GitHub" },
-            { href: "https://instagram.com/willgags", label: "Instagram" },
-            { href: "mailto:shashankk_daksh@protonmail.com", label: "Email" },
-          ].map((l) => (
+            { href: "https://github.com/Shak-Corp", label: "GitHub", Icon: IconGithub },
+            { href: "https://instagram.com/willgags", label: "Instagram", Icon: IconInstagram },
+            { href: "mailto:shashankk_daksh@protonmail.com", label: "Email", Icon: IconMail },
+          ].map(({ href, label, Icon }) => (
             <motion.a
-              key={l.label}
-              href={l.href}
-              target={l.href.startsWith("http") ? "_blank" : undefined}
+              key={label}
+              href={href}
+              target={href.startsWith("http") ? "_blank" : undefined}
               rel="noopener noreferrer"
-              whileHover={{ color: "#8ab4f8", y: -2 }}
-              style={{ color: "rgba(255,255,255,0.3)", textDecoration: "none", fontSize: "0.82rem", fontWeight: 600, transition: "color 0.2s" }}
+              whileHover={{ y: -3 }}
+              style={{ color: "rgba(255,255,255,0.3)", textDecoration: "none", fontSize: "0.82rem", fontWeight: 600, display: "inline-flex", alignItems: "center", gap: "0.4rem", transition: "color 0.2s" }}
             >
-              {l.label}
+              <Icon size={14} color="currentColor" />
+              {label}
             </motion.a>
           ))}
         </div>

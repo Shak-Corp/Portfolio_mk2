@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView, useScroll, useTransform } from "framer-motion";
 import type { PortfolioData } from "../data/portfolio";
+import { IconMail, IconGithub as IconGitHub, IconInstagram, IconPin } from "./Icons";
 
 interface Props {
   data: PortfolioData;
@@ -94,13 +95,13 @@ export default function AboutSection({ data }: Props) {
             {/* Contact quick-links */}
             <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "0.75rem" }}>
               {[
-                { icon: "📍", label: "Location", val: data.location },
-                { icon: "📧", label: "Email", val: data.email.split("@")[0] + "@..." },
-                { icon: "🐙", label: "GitHub", val: "@" + data.github },
-                { icon: "📸", label: "Instagram", val: "@" + data.instagram },
+                { Icon: IconPin, label: "Location", val: data.location },
+                { Icon: IconMail, label: "Email", val: data.email.split("@")[0] + "@..." },
+                { Icon: IconGitHub, label: "GitHub", val: "@" + data.github },
+                { Icon: IconInstagram, label: "Instagram", val: "@" + data.instagram },
               ].map((item) => (
                 <motion.div key={item.label} whileHover={{ scale: 1.04, y: -2 }} style={{ padding: "0.9rem", borderRadius: 10, background: "rgba(255,255,255,0.03)", border: "1px solid rgba(255,255,255,0.07)" }}>
-                  <div style={{ fontSize: "1rem", marginBottom: "0.25rem" }}>{item.icon}</div>
+                  <div style={{ marginBottom: "0.35rem", display: "flex" }}><item.Icon size={16} color="rgba(138,180,248,0.7)" /></div>
                   <div style={{ fontSize: "0.62rem", color: "rgba(255,255,255,0.35)", letterSpacing: "0.12em", textTransform: "uppercase" }}>{item.label}</div>
                   <div style={{ fontSize: "0.78rem", color: "#8ab4f8", fontWeight: 600, marginTop: "0.1rem", fontFamily: "monospace", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.val}</div>
                 </motion.div>
@@ -138,14 +139,14 @@ export default function AboutSection({ data }: Props) {
               <div style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.35)", letterSpacing: "0.2em", fontFamily: "monospace", marginBottom: "0.75rem" }}>WEARING MANY HATS</div>
               <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
                 {[
-                  { label: "💻 Full Stack Dev", bg: "rgba(138,180,248,0.1)", border: "rgba(138,180,248,0.25)", text: "#8ab4f8" },
-                  { label: "🛡️ Security Researcher", bg: "rgba(239,68,68,0.08)", border: "rgba(239,68,68,0.25)", text: "#f87171" },
-                  { label: "🎤 Stand-Up Comedian", bg: "rgba(251,191,36,0.08)", border: "rgba(251,191,36,0.25)", text: "#fbbf24" },
-                  { label: "🎵 Singer & Songwriter", bg: "rgba(192,132,252,0.08)", border: "rgba(192,132,252,0.25)", text: "#c084fc" },
-                  { label: "🔓 Ethical Hacker", bg: "rgba(239,68,68,0.08)", border: "rgba(239,68,68,0.2)", text: "#f87171" },
-                  { label: "🐙 OSS Contributor", bg: "rgba(52,211,153,0.08)", border: "rgba(52,211,153,0.25)", text: "#34d399" },
-                  { label: "☕ Chai Addict", bg: "rgba(251,146,60,0.08)", border: "rgba(251,146,60,0.2)", text: "#fb923c" },
-                  { label: "🚀 NASA Fanboy", bg: "rgba(138,180,248,0.08)", border: "rgba(138,180,248,0.2)", text: "#93c5fd" },
+                  { label: "Full Stack Dev", bg: "rgba(138,180,248,0.1)", border: "rgba(138,180,248,0.25)", text: "#8ab4f8" },
+                  { label: "Security Researcher", bg: "rgba(239,68,68,0.08)", border: "rgba(239,68,68,0.25)", text: "#f87171" },
+                  { label: "Stand-Up Comedian", bg: "rgba(251,191,36,0.08)", border: "rgba(251,191,36,0.25)", text: "#fbbf24" },
+                  { label: "Singer & Songwriter", bg: "rgba(192,132,252,0.08)", border: "rgba(192,132,252,0.25)", text: "#c084fc" },
+                  { label: "Ethical Hacker", bg: "rgba(239,68,68,0.08)", border: "rgba(239,68,68,0.2)", text: "#f87171" },
+                  { label: "OSS Contributor", bg: "rgba(52,211,153,0.08)", border: "rgba(52,211,153,0.25)", text: "#34d399" },
+                  { label: "Chai Addict", bg: "rgba(251,146,60,0.08)", border: "rgba(251,146,60,0.2)", text: "#fb923c" },
+                  { label: "NASA Fanboy", bg: "rgba(138,180,248,0.08)", border: "rgba(138,180,248,0.2)", text: "#93c5fd" },
                 ].map((b) => (
                   <motion.span key={b.label} whileHover={{ scale: 1.08, y: -3 }} style={{ padding: "0.35rem 0.85rem", borderRadius: 99, background: b.bg, border: `1px solid ${b.border}`, color: b.text, fontSize: "0.82rem", fontWeight: 600, cursor: "default" }}>
                     {b.label}
@@ -159,15 +160,15 @@ export default function AboutSection({ data }: Props) {
               <div style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.3)", letterSpacing: "0.2em", fontFamily: "monospace", marginBottom: "0.75rem" }}>RIGHT NOW</div>
               <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                 <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem" }}>
-                  <span style={{ fontSize: "0.75rem", color: "#8ab4f8", fontFamily: "monospace", minWidth: 120 }}>🎵 listening to</span>
+                  <span style={{ fontSize: "0.75rem", color: "#8ab4f8", fontFamily: "monospace", minWidth: 120 }}>[ listening ]</span>
                   <span style={{ fontSize: "0.88rem", color: "rgba(255,255,255,0.65)" }}>{data.currentlyListening || "Something that slaps"}</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem" }}>
-                  <span style={{ fontSize: "0.75rem", color: "#34d399", fontFamily: "monospace", minWidth: 120 }}>🔨 building</span>
+                  <span style={{ fontSize: "0.75rem", color: "#34d399", fontFamily: "monospace", minWidth: 120 }}>[ building ]</span>
                   <span style={{ fontSize: "0.88rem", color: "rgba(255,255,255,0.65)" }}>{data.currentlyBuilding || "Things I can't talk about yet"}</span>
                 </div>
                 <div style={{ display: "flex", alignItems: "baseline", gap: "0.5rem" }}>
-                  <span style={{ fontSize: "0.75rem", color: "#c084fc", fontFamily: "monospace", minWidth: 120 }}>📍 based in</span>
+                  <span style={{ fontSize: "0.75rem", color: "#c084fc", fontFamily: "monospace", minWidth: 120 }}>[ based in ]</span>
                   <span style={{ fontSize: "0.88rem", color: "rgba(255,255,255,0.65)" }}>{data.location}</span>
                 </div>
               </div>

@@ -40,7 +40,7 @@ export default function AdminPanel({ data, onSave, onClose }: Props) {
       name: "New Skill",
       category: "Languages",
       level: 70,
-      icon: "⭐",
+      icon: "CODE",
       color: "#8ab4f8",
     };
     setLocal((l) => ({ ...l, skills: [...l.skills, newSkill] }));
@@ -103,11 +103,11 @@ export default function AdminPanel({ data, onSave, onClose }: Props) {
   };
 
   const tabs: { key: Tab; label: string; icon: string }[] = [
-    { key: "general", label: "General", icon: "⚙️" },
-    { key: "skills", label: "Skills", icon: "🛠️" },
-    { key: "projects", label: "Projects", icon: "🚀" },
-    { key: "experience", label: "Experience", icon: "📋" },
-    { key: "achievements", label: "Achievements", icon: "🏆" },
+    { key: "general", label: "General", icon: "CFG" },
+    { key: "skills", label: "Skills", icon: "SKL" },
+    { key: "projects", label: "Projects", icon: "PRJ" },
+    { key: "experience", label: "Experience", icon: "EXP" },
+    { key: "achievements", label: "Achievements", icon: "ACH" },
   ];
 
   return (
@@ -155,7 +155,7 @@ export default function AdminPanel({ data, onSave, onClose }: Props) {
         }}>
           <div>
             <h2 style={{ fontWeight: 800, fontSize: "1.25rem", color: "white" }}>
-              🛸 Admin Control Panel
+              <span style={{ color: "#8ab4f8" }}>// </span>Admin Control Panel
             </h2>
             <p style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.4)", marginTop: "0.2rem", fontFamily: "monospace" }}>
               Tip: Click the logo 5 times to open this panel

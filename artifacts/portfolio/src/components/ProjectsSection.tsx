@@ -124,8 +124,17 @@ export default function ProjectsSection({ data }: Props) {
                         </div>
                         <h3 style={{ fontSize: "1.2rem", fontWeight: 800, color: "white", margin: 0, letterSpacing: "-0.01em" }}>{project.title}</h3>
                       </div>
-                      <div style={{ width: 46, height: 46, borderRadius: 12, background: project.featured ? "rgba(138,180,248,0.1)" : "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem", flexShrink: 0 }}>
-                        {project.tags.includes("Python") ? "🐍" : project.tags.includes("Security") || project.tags.includes("Cybersecurity") ? "🛡️" : project.tags.includes("Comedy") ? "🎤" : project.tags.includes("Music") ? "🎵" : "⚡"}
+                      <div style={{ width: 46, height: 46, borderRadius: 12, background: project.featured ? "rgba(138,180,248,0.1)" : "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={project.featured ? "#8ab4f8" : "rgba(255,255,255,0.3)"} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                          {project.tags.includes("Security") || project.tags.includes("Cybersecurity")
+                            ? <><path d="M12 2L3 7v5c0 5 3.6 9.7 9 11 5.4-1.3 9-6 9-11V7z"/></>
+                            : project.tags.includes("Music")
+                            ? <><circle cx="9" cy="18" r="3"/><circle cx="19" cy="15" r="3"/><path d="M12 18V8l8-3v7"/></>
+                            : project.tags.includes("Comedy")
+                            ? <><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></>
+                            : <><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></>
+                          }
+                        </svg>
                       </div>
                     </div>
 
@@ -150,7 +159,8 @@ export default function ProjectsSection({ data }: Props) {
                         whileHover={{ scale: 1.05, backgroundColor: "rgba(138,180,248,0.12)" }}
                         style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", padding: "0.5rem 1rem", borderRadius: 9, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.7)", textDecoration: "none", fontSize: "0.82rem", fontWeight: 600, transition: "all 0.25s" }}
                       >
-                        🐙 Code
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+                        Code
                       </motion.a>
                     )}
                     {project.link && (
@@ -186,7 +196,8 @@ export default function ProjectsSection({ data }: Props) {
             whileTap={{ scale: 0.97 }}
             style={{ display: "inline-flex", alignItems: "center", gap: "0.75rem", padding: "1rem 2.5rem", borderRadius: 14, background: "rgba(138,180,248,0.06)", border: "1px solid rgba(138,180,248,0.2)", color: "#8ab4f8", textDecoration: "none", fontWeight: 700, fontSize: "0.95rem" }}
           >
-            🐙 View All on GitHub
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+            View All on GitHub
           </motion.a>
         </motion.div>
       </div>

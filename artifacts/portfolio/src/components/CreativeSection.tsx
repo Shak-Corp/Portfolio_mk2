@@ -4,7 +4,7 @@ import type { PortfolioData } from "../data/portfolio";
 
 interface Props { data: PortfolioData; }
 
-const musicNotes = ["♩", "♪", "♫", "♬", "🎵", "🎶"];
+const musicNotes = ["♩", "♪", "♫", "♬", "♩", "♪"];
 const comedyLines = [
   "Why do programmers prefer dark mode? Because light attracts bugs.",
   "There are 10 types of people. Those who understand binary, and those who have a social life.",
@@ -72,9 +72,9 @@ export default function CreativeSection({ data }: Props) {
             <motion.div
               animate={{ scale: [1, 1.08, 1] }}
               transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
-              style={{ width: 72, height: 72, borderRadius: "50%", background: "linear-gradient(135deg, #c084fc, #8b5cf6)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "2rem", fontSize: "1.8rem", boxShadow: "0 0 40px rgba(192,132,252,0.4)" }}
+              style={{ width: 72, height: 72, borderRadius: "50%", background: "linear-gradient(135deg, #c084fc, #8b5cf6)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "2rem", boxShadow: "0 0 40px rgba(192,132,252,0.4)" }}
             >
-              🎵
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="18" r="3"/><circle cx="19" cy="15" r="3"/><path d="M12 18V8l8-3v7"/></svg>
             </motion.div>
 
             <div style={{ fontSize: "0.7rem", color: "#c084fc", letterSpacing: "0.25em", fontFamily: "monospace", marginBottom: "0.5rem" }}>SINGER & SONGWRITER</div>
@@ -114,7 +114,8 @@ export default function CreativeSection({ data }: Props) {
               whileTap={{ scale: 0.97 }}
               style={{ display: "inline-flex", alignItems: "center", gap: "0.5rem", padding: "0.75rem 1.75rem", borderRadius: 10, background: "linear-gradient(135deg, rgba(192,132,252,0.2), rgba(139,92,246,0.2))", border: "1px solid rgba(192,132,252,0.3)", color: "#c084fc", textDecoration: "none", fontWeight: 700, fontSize: "0.9rem" }}
             >
-              📸 @{data.instagram}
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              @{data.instagram}
             </motion.a>
           </motion.div>
 
@@ -130,9 +131,9 @@ export default function CreativeSection({ data }: Props) {
             <motion.div
               animate={{ rotate: [0, 5, -5, 0], scale: [1, 1.05, 1] }}
               transition={{ duration: 3, repeat: Infinity }}
-              style={{ width: 72, height: 72, borderRadius: "50%", background: "linear-gradient(135deg, #fbbf24, #f59e0b)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "2rem", fontSize: "1.8rem", boxShadow: "0 0 40px rgba(251,191,36,0.4)" }}
+              style={{ width: 72, height: 72, borderRadius: "50%", background: "linear-gradient(135deg, #fbbf24, #f59e0b)", display: "flex", alignItems: "center", justifyContent: "center", marginBottom: "2rem", boxShadow: "0 0 40px rgba(251,191,36,0.4)" }}
             >
-              🎤
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M19 10a7 7 0 0 1-14 0"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>
             </motion.div>
 
             <div style={{ fontSize: "0.7rem", color: "#fbbf24", letterSpacing: "0.25em", fontFamily: "monospace", marginBottom: "0.5rem" }}>STAND-UP COMEDIAN</div>
@@ -174,13 +175,15 @@ export default function CreativeSection({ data }: Props) {
           style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: "1.5rem", marginTop: "3rem" }}
         >
           {[
-            { icon: "🎤", val: "50+", label: "Shows Performed" },
-            { icon: "😂", val: "1000+", label: "Laughs Generated" },
-            { icon: "🎵", val: "5+", label: "Songs Released" },
-            { icon: "🎸", val: "4+", label: "Years Playing" },
+            { svgPath: <><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M19 10a7 7 0 0 1-14 0"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></>, val: "50+", label: "Shows Performed", color: "#fbbf24" },
+            { svgPath: <><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></>, val: "1000+", label: "Laughs Generated", color: "#fbbf24" },
+            { svgPath: <><circle cx="9" cy="18" r="3"/><circle cx="19" cy="15" r="3"/><path d="M12 18V8l8-3v7"/></>, val: "5+", label: "Songs Released", color: "#c084fc" },
+            { svgPath: <><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></>, val: "4+", label: "Years Playing", color: "#c084fc" },
           ].map((s, i) => (
             <motion.div key={s.label} whileHover={{ y: -6, scale: 1.04 }} style={{ padding: "1.5rem", borderRadius: 16, background: "rgba(255,255,255,0.02)", border: "1px solid rgba(255,255,255,0.07)", textAlign: "center" }}>
-              <div style={{ fontSize: "2rem", marginBottom: "0.5rem" }}>{s.icon}</div>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: "0.6rem" }}>
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke={s.color} strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{s.svgPath}</svg>
+              </div>
               <div style={{ fontSize: "2rem", fontWeight: 900, color: i < 2 ? "#fbbf24" : "#c084fc", fontFamily: "monospace", lineHeight: 1 }}>{s.val}</div>
               <div style={{ fontSize: "0.75rem", color: "rgba(255,255,255,0.4)", marginTop: "0.3rem" }}>{s.label}</div>
             </motion.div>

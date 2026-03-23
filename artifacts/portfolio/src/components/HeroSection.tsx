@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useTransform, useSpring } from "framer-motion";
 import GlitchText from "./GlitchText";
 import type { PortfolioData } from "../data/portfolio";
+import { IconRocket, IconShield, IconMic, IconMusicNote, IconLock, IconGitHub, IconMail } from "./Icons";
 
 interface Props {
   data: PortfolioData;
@@ -123,28 +124,76 @@ export default function HeroSection({ data }: Props) {
         <div style={{ position: "absolute", top: 10, left: "50%", marginLeft: -8, width: 16, height: 16, borderRadius: "50%", background: "radial-gradient(circle at 35% 35%, #e8d5ff, #a78bfa)", boxShadow: "0 0 12px rgba(167,139,250,0.7)" }} />
       </motion.div>
 
-      {/* UFO floating left */}
+      {/* Custom SVG UFO — floating left */}
       <motion.div
         animate={{ x: [0, 60, -30, 0], y: [0, -25, 15, 0], rotate: [0, 5, -3, 0] }}
         transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
         style={{ position: "absolute", top: "18%", left: "4%", zIndex: 4 }}
       >
-        <motion.div
-          animate={{ filter: ["drop-shadow(0 0 10px rgba(100,255,100,0.5))", "drop-shadow(0 0 25px rgba(100,255,100,0.9))", "drop-shadow(0 0 10px rgba(100,255,100,0.5))"] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)" }}
+        <motion.svg
+          width="clamp(48px, 6vw, 80px)"
+          height="clamp(32px, 4vw, 55px)"
+          viewBox="0 0 80 55"
+          fill="none"
+          animate={{ filter: ["drop-shadow(0 0 8px rgba(100,255,100,0.4))", "drop-shadow(0 0 22px rgba(100,255,100,0.9))", "drop-shadow(0 0 8px rgba(100,255,100,0.4))"] }}
+          transition={{ duration: 2.5, repeat: Infinity }}
         >
-          🛸
-        </motion.div>
+          {/* Body */}
+          <ellipse cx="40" cy="22" rx="38" ry="13" fill="#1a2a1a" stroke="#4ade80" strokeWidth="1.2" />
+          <ellipse cx="40" cy="18" rx="22" ry="10" fill="#0d1f0d" stroke="#34d399" strokeWidth="1" />
+          {/* Dome */}
+          <path d="M22 18 Q40 2 58 18" fill="rgba(52,211,153,0.15)" stroke="#34d399" strokeWidth="1" />
+          {/* Lights */}
+          {[20, 35, 50, 65].map((x, i) => (
+            <motion.circle key={i} cx={x} cy="27" r="3" fill={["#34d399","#8ab4f8","#c084fc","#fbbf24"][i]}
+              animate={{ opacity: [0.4, 1, 0.4] }}
+              transition={{ duration: 1.2, repeat: Infinity, delay: i * 0.3 }}
+            />
+          ))}
+          {/* Beam */}
+          <motion.path d="M28 35 L18 52 M40 35 L40 52 M52 35 L62 52" stroke="rgba(52,211,153,0.3)" strokeWidth="1"
+            animate={{ opacity: [0.2, 0.6, 0.2] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+          />
+        </motion.svg>
       </motion.div>
 
-      {/* Rocket in corner */}
+      {/* Custom SVG Rocket — bottom right */}
       <motion.div
-        animate={{ y: [0, -15, 0] }}
+        animate={{ y: [0, -12, 0] }}
         transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-        style={{ position: "absolute", bottom: "15%", right: "4%", zIndex: 4, fontSize: "2rem", opacity: 0.6, filter: "drop-shadow(0 0 12px rgba(255,150,50,0.7))" }}
+        style={{ position: "absolute", bottom: "15%", right: "4%", zIndex: 4, opacity: 0.7 }}
       >
-        🚀
+        <motion.svg
+          width="clamp(30px, 4vw, 50px)"
+          height="clamp(50px, 6vw, 80px)"
+          viewBox="0 0 50 80"
+          fill="none"
+          animate={{ filter: ["drop-shadow(0 0 6px rgba(251,146,60,0.4))", "drop-shadow(0 0 18px rgba(251,146,60,0.8))", "drop-shadow(0 0 6px rgba(251,146,60,0.4))"] }}
+          transition={{ duration: 2, repeat: Infinity }}
+        >
+          {/* Body */}
+          <path d="M25 5 Q35 10 38 35 L12 35 Q15 10 25 5z" fill="#1a1a2e" stroke="#8ab4f8" strokeWidth="1.2" />
+          {/* Nose */}
+          <path d="M25 5 Q30 2 33 8 L25 5z" fill="#c084fc" />
+          {/* Window */}
+          <circle cx="25" cy="22" r="6" fill="rgba(138,180,248,0.1)" stroke="#8ab4f8" strokeWidth="1" />
+          <circle cx="25" cy="22" r="3" fill="rgba(138,180,248,0.3)" />
+          {/* Fins */}
+          <path d="M12 30 L4 45 L16 38z" fill="#1a1a2e" stroke="#8ab4f8" strokeWidth="1" />
+          <path d="M38 30 L46 45 L34 38z" fill="#1a1a2e" stroke="#8ab4f8" strokeWidth="1" />
+          {/* Exhaust */}
+          <motion.path d="M18 38 Q25 52 32 38"
+            stroke="#fb923c" strokeWidth="2" fill="none"
+            animate={{ d: ["M18 38 Q25 52 32 38", "M18 38 Q25 58 32 38", "M18 38 Q25 46 32 38"] }}
+            transition={{ duration: 0.4, repeat: Infinity }}
+          />
+          <motion.path d="M21 38 Q25 62 29 38"
+            stroke="#fbbf24" strokeWidth="1.5" fill="none"
+            animate={{ d: ["M21 38 Q25 62 29 38", "M21 38 Q25 70 29 38", "M21 38 Q25 55 29 38"] }}
+            transition={{ duration: 0.35, repeat: Infinity, delay: 0.1 }}
+          />
+        </motion.svg>
       </motion.div>
 
       {/* Main content with 3D tilt */}
@@ -226,11 +275,11 @@ export default function HeroSection({ data }: Props) {
           style={{ display: "flex", gap: "1.5rem", justifyContent: "center", flexWrap: "wrap", marginBottom: "3rem" }}
         >
           {[
-            { value: "5+", label: "CVEs", icon: "🔒" },
-            { value: "30+", label: "Projects", icon: "🚀" },
-            { value: "50+", label: "Shows", icon: "🎤" },
-            { value: "500+", label: "Stars", icon: "⭐" },
-            { value: "10K+", label: "Bounties", icon: "💰" },
+            { value: "5+", label: "CVEs", Icon: IconLock, color: "#f87171" },
+            { value: "30+", label: "Projects", Icon: IconRocket, color: "#8ab4f8" },
+            { value: "50+", label: "Shows", Icon: IconMic, color: "#fbbf24" },
+            { value: "500+", label: "Stars", Icon: IconShield, color: "#c084fc" },
+            { value: "10K+", label: "Bounties", Icon: IconMusicNote, color: "#34d399" },
           ].map((s, i) => (
             <motion.div
               key={s.label}
@@ -240,7 +289,9 @@ export default function HeroSection({ data }: Props) {
               whileHover={{ scale: 1.12, y: -6, boxShadow: "0 0 30px rgba(138,180,248,0.3)" }}
               style={{ textAlign: "center", padding: "1rem 1.25rem", borderRadius: 14, background: "rgba(138,180,248,0.06)", border: "1px solid rgba(138,180,248,0.14)", backdropFilter: "blur(12px)", cursor: "default", minWidth: 90 }}
             >
-              <div style={{ fontSize: "1.1rem", marginBottom: "0.15rem" }}>{s.icon}</div>
+              <div style={{ display: "flex", justifyContent: "center", marginBottom: "0.3rem" }}>
+                <s.Icon size={18} color={s.color} />
+              </div>
               <div style={{ fontSize: "1.6rem", fontWeight: 900, color: "#8ab4f8", fontFamily: "monospace", lineHeight: 1 }}>{s.value}</div>
               <div style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.4)", letterSpacing: "0.12em", marginTop: "0.2rem" }}>{s.label}</div>
             </motion.div>
@@ -258,9 +309,10 @@ export default function HeroSection({ data }: Props) {
             onClick={() => scrollTo("about")}
             whileHover={{ scale: 1.06, boxShadow: "0 0 50px rgba(138,180,248,0.6), 0 0 100px rgba(138,180,248,0.2)" }}
             whileTap={{ scale: 0.96 }}
-            style={{ padding: "1rem 2.75rem", borderRadius: 14, background: "linear-gradient(135deg, #8ab4f8 0%, #c084fc 100%)", border: "none", color: "#050810", fontFamily: "inherit", fontWeight: 800, fontSize: "1rem", cursor: "pointer", letterSpacing: "0.04em" }}
+            style={{ padding: "1rem 2.75rem", borderRadius: 14, background: "linear-gradient(135deg, #8ab4f8 0%, #c084fc 100%)", border: "none", color: "#050810", fontFamily: "inherit", fontWeight: 800, fontSize: "1rem", cursor: "pointer", letterSpacing: "0.04em", display: "inline-flex", alignItems: "center", gap: "0.5rem" }}
           >
-            Explore ✦
+            Explore
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M3 6h6M6 3l3 3-3 3" stroke="#050810" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/></svg>
           </motion.button>
           <motion.a
             href={`https://github.com/${data.github}`}
@@ -270,7 +322,8 @@ export default function HeroSection({ data }: Props) {
             whileTap={{ scale: 0.96 }}
             style={{ padding: "1rem 2.75rem", borderRadius: 14, background: "transparent", border: "1px solid rgba(138,180,248,0.3)", color: "#8ab4f8", textDecoration: "none", fontWeight: 700, fontSize: "1rem", letterSpacing: "0.04em", display: "inline-flex", alignItems: "center", gap: "0.5rem", transition: "all 0.3s" }}
           >
-            🐙 Shak-Corp
+            <IconGitHub size={18} color="currentColor" />
+            Shak-Corp
           </motion.a>
           <motion.a
             href={`mailto:${data.email}`}

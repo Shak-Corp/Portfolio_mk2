@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import type { PortfolioData } from "../data/portfolio";
+import { IconMail, IconGithub, IconInstagram, IconPin, IconCopy, IconCheck, IconArrowRight } from "./Icons";
 
 interface Props { data: PortfolioData; }
 
@@ -19,7 +20,7 @@ export default function ContactSection({ data }: Props) {
   const contacts = [
     {
       id: "email",
-      icon: "📧",
+      Icon: IconMail,
       label: "Email",
       value: data.email,
       display: data.email,
@@ -30,7 +31,7 @@ export default function ContactSection({ data }: Props) {
     },
     {
       id: "github",
-      icon: "🐙",
+      Icon: IconGithub,
       label: "GitHub",
       value: `https://github.com/${data.github}`,
       display: `github.com/${data.github}`,
@@ -41,7 +42,7 @@ export default function ContactSection({ data }: Props) {
     },
     {
       id: "instagram",
-      icon: "📸",
+      Icon: IconInstagram,
       label: "Instagram",
       value: `https://instagram.com/${data.instagram}`,
       display: `@${data.instagram}`,
@@ -93,8 +94,8 @@ export default function ContactSection({ data }: Props) {
               style={{ borderRadius: 20, background: "rgba(255,255,255,0.02)", border: `1px solid ${c.color}20`, padding: "2rem", display: "flex", flexDirection: "column", gap: "1rem" }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: "1rem" }}>
-                <div style={{ width: 52, height: 52, borderRadius: 13, background: `${c.color}12`, border: `1px solid ${c.color}30`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.5rem" }}>
-                  {c.icon}
+                <div style={{ width: 52, height: 52, borderRadius: 13, background: `${c.color}12`, border: `1px solid ${c.color}30`, display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <c.Icon size={22} color={c.color} />
                 </div>
                 <div>
                   <div style={{ fontSize: "0.7rem", color: "rgba(255,255,255,0.35)", letterSpacing: "0.2em", fontFamily: "monospace", textTransform: "uppercase" }}>{c.label}</div>
@@ -113,16 +114,17 @@ export default function ContactSection({ data }: Props) {
                   whileTap={{ scale: 0.97 }}
                   style={{ flex: 1, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: "0.4rem", padding: "0.7rem 1rem", borderRadius: 10, background: `${c.color}12`, border: `1px solid ${c.color}30`, color: c.color, textDecoration: "none", fontWeight: 700, fontSize: "0.85rem" }}
                 >
-                  {c.cta} ↗
+                  {c.cta}
+                  <IconArrowRight size={14} color="currentColor" />
                 </motion.a>
                 <motion.button
                   onClick={() => copy(c.value, c.id)}
                   whileHover={{ scale: 1.08 }}
                   whileTap={{ scale: 0.93 }}
                   title="Copy"
-                  style={{ width: 40, height: 40, borderRadius: 10, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer", fontSize: "1rem", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}
+                  style={{ width: 40, height: 40, borderRadius: 10, background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.1)", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, color: "rgba(255,255,255,0.5)" }}
                 >
-                  {copied === c.id ? "✓" : "📋"}
+                  {copied === c.id ? <IconCheck size={16} color="#34d399" /> : <IconCopy size={15} color="currentColor" />}
                 </motion.button>
               </div>
             </motion.div>

@@ -4,11 +4,18 @@ import type { PortfolioData } from "../data/portfolio";
 
 interface Props { data: PortfolioData; }
 
+const roleIcons = [
+  <svg key="dev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#8ab4f8" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>,
+  <svg key="sec" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34d399" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M12 2L3 7v5c0 5 3.6 9.7 9 11 5.4-1.3 9-6 9-11V7z"/></svg>,
+  <svg key="mic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M19 10a7 7 0 0 1-14 0"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="8" y1="22" x2="16" y2="22"/></svg>,
+  <svg key="music" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#c084fc" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="9" cy="18" r="3"/><circle cx="19" cy="15" r="3"/><path d="M12 18V8l8-3v7"/></svg>,
+];
+
 const roleColors = [
-  { accent: "#8ab4f8", icon: "💻" },
-  { accent: "#34d399", icon: "🛡️" },
-  { accent: "#fbbf24", icon: "🎤" },
-  { accent: "#c084fc", icon: "🎵" },
+  { accent: "#8ab4f8" },
+  { accent: "#34d399" },
+  { accent: "#fbbf24" },
+  { accent: "#c084fc" },
 ];
 
 export default function ExperienceSection({ data }: Props) {
@@ -67,9 +74,9 @@ export default function ExperienceSection({ data }: Props) {
                     <motion.div
                       animate={{ boxShadow: [`0 0 0 0 ${col.accent}40`, `0 0 0 12px ${col.accent}00`] }}
                       transition={{ duration: 2, repeat: Infinity, delay: i * 0.5 }}
-                      style={{ width: 48, height: 48, borderRadius: "50%", background: `${col.accent}18`, border: `2px solid ${col.accent}50`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: "1.3rem", position: "relative", zIndex: 1 }}
+                      style={{ width: 48, height: 48, borderRadius: "50%", background: `${col.accent}18`, border: `2px solid ${col.accent}50`, display: "flex", alignItems: "center", justifyContent: "center", position: "relative", zIndex: 1 }}
                     >
-                      {col.icon}
+                      {roleIcons[i % roleIcons.length]}
                     </motion.div>
                   </div>
 

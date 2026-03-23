@@ -338,13 +338,22 @@ export default function LaunchSequence({ onComplete }: Props) {
               exit={{ opacity: 0 }}
               style={{ textAlign: "center" }}
             >
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                style={{ fontSize: "4rem", marginBottom: "1rem" }}
+              <motion.svg
+                width="64" height="64" viewBox="0 0 24 24" fill="none"
+                stroke="#8ab4f8" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
+                style={{ marginBottom: "1rem", display: "block" }}
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 1.4, repeat: Infinity, ease: "easeInOut" }}
               >
-                🚀
-              </motion.div>
+                <path d="M12 2C12 2 7 7 7 13a5 5 0 0 0 10 0c0-6-5-11-5-11z" fill="rgba(138,180,248,0.15)"/>
+                <circle cx="12" cy="13" r="2.5" fill="rgba(138,180,248,0.4)" stroke="#8ab4f8"/>
+                <path d="M8 20l-2 2M16 20l2 2" stroke="#fb923c" strokeWidth="1.2"/>
+                <path d="M9 19c0 1.5-3 2-3 2M15 19c0 1.5 3 2 3 2" stroke="#fb923c" strokeWidth="1" opacity="0.6"/>
+                <motion.path d="M10 17 Q12 22 14 17" stroke="#fbbf24" strokeWidth="1.5" fill="none"
+                  animate={{ d: ["M10 17 Q12 22 14 17", "M10 17 Q12 26 14 17", "M10 17 Q12 20 14 17"] }}
+                  transition={{ duration: 0.3, repeat: Infinity }}
+                />
+              </motion.svg>
               <p style={{ color: "#8ab4f8", fontFamily: "monospace", fontSize: "1rem", letterSpacing: "0.3em" }}>
                 INITIALIZING SYSTEMS...
               </p>
@@ -418,7 +427,7 @@ export default function LaunchSequence({ onComplete }: Props) {
                 transition={{ duration: 0.5, repeat: Infinity }}
                 style={{ color: "#ff6600", fontFamily: "monospace", fontSize: "1.2rem", letterSpacing: "0.4em", fontWeight: 700 }}
               >
-                🔥 ENGINES IGNITED 🔥
+                &gt;&gt; ENGINES IGNITED &lt;&lt;
               </motion.p>
               <p style={{ color: "#8ab4f8", fontFamily: "monospace", fontSize: "0.8rem", letterSpacing: "0.2em", marginTop: "0.5rem", opacity: 0.7 }}>
                 SHASHANK DAKSH — PORTFOLIO

@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import type { PortfolioData, Skill } from "../data/portfolio";
+import { skillIconMap } from "./Icons";
 
 interface Props { data: PortfolioData; }
 
@@ -125,10 +126,12 @@ function SkillCard({ skill, delay, inView }: { skill: Skill; delay: number; inVi
           width: 44, height: 44, borderRadius: 11,
           background: `${skill.color}18`, border: `1px solid ${skill.color}35`,
           display: "flex", alignItems: "center", justifyContent: "center",
-          fontSize: skill.icon.length <= 2 ? "1.3rem" : "0.72rem",
-          fontFamily: "monospace", color: skill.color, fontWeight: 800, flexShrink: 0,
+          color: skill.color, flexShrink: 0,
         }}>
-          {skill.icon}
+          {skillIconMap[skill.icon]
+            ? (() => { const IconComp = skillIconMap[skill.icon]; return <IconComp size={20} color={skill.color} />; })()
+            : <span style={{ fontSize: "0.75rem", fontWeight: 800, fontFamily: "monospace" }}>{skill.icon}</span>
+          }
         </div>
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ fontWeight: 700, fontSize: "0.95rem", color: "rgba(255,255,255,0.9)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{skill.name}</div>
